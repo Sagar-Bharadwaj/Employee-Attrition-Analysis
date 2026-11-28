@@ -2,224 +2,239 @@
 
 ## Project Overview
 
-This project focuses on analyzing employee attrition using Python and data analytics techniques. The objective is to identify patterns and factors associated with employees leaving an organization by examining employee demographics, job roles, compensation, performance, engagement, tenure, and other HR-related attributes.
+This project explores employee attrition patterns in a synthetic Human
+Resources (HR) dataset using Python, data cleaning, feature engineering,
+exploratory data analysis (EDA), and data visualization.
 
-The project combines data exploration, data-quality assessment, feature engineering, visual analysis, and exploratory classification to develop a clearer understanding of workforce patterns and the factors associated with employee attrition.
+The current project scope is **descriptive analysis only**. It examines
+how attrition records vary across employee demographics, departments,
+job roles, tenure, compensation, performance, engagement, and
+promotion-related attributes. The analysis summarizes patterns and
+associations in the available data.
+
+**Predictive modelling is not included in the current project scope.**
 
 ## Project Objectives
 
-- Understand employee attrition patterns.
-- Explore workforce demographics and employment characteristics.
-- Analyze relationships between employee attributes and attrition.
-- Compare attrition patterns across departments, job roles, tenure groups, compensation bands, and other employee characteristics.
-- Examine performance, engagement, promotion, and learning-related measures.
-- Identify factors that may be associated with employee turnover.
-- Develop data-driven insights that may help inform employee retention discussions.
-- Evaluate machine-learning classification models for distinguishing active and terminated employee records.
+-   Understand the structure and quality of the HR dataset.
+-   Identify missing values, duplicate records, data-type issues, and
+    potentially inconsistent records.
+-   Clean and prepare the dataset while retaining meaningful missing
+    values.
+-   Create derived features that support descriptive analysis.
+-   Explore overall attrition patterns and compare groups of employees.
+-   Visualize differences across departments, job roles, tenure,
+    demographics, compensation, performance, engagement, and promotions.
+-   Examine correlations among selected numerical variables.
+-   Summarize key observations from the exploratory analysis.
+-   Export an analysis-ready dataset for further use.
 
 ## Dataset
 
-The project uses a synthetic HR Analytics dataset containing **10,000 employee records and 95 columns**.
+The project uses a synthetic HR Analytics dataset containing **10,000
+employee records and 95 original columns**.
 
-**Original Dataset Repository:**  
+**Original dataset repository:**\
 https://github.com/Ayeohkayy/synthetic-hr-analytics-database
 
-The original dataset contains multiple interconnected HR tables, which were consolidated into an employee-level dataset for analysis.
+The dataset contains employee-level information relating to
+demographics, employment history, department, job role, compensation,
+performance, engagement, promotions, and other HR attributes.
 
-The target variable used in this project is `AttritionFlag`:
+The target column used to distinguish employee status is
+`AttritionFlag`:
 
-- `0` – Active employee
-- `1` – Terminated employee
+-   `0` -- Active employee
+-   `1` -- Terminated employee
 
-The dataset also includes information relating to employee demographics, employment history, department, job role, compensation, performance, engagement, promotions, and other HR measures.
+The dataset is synthetic and is used for academic analysis.
 
 ## Tools and Technologies
 
-- **Python** – Core programming language
-- **Pandas** – Data manipulation and analysis
-- **NumPy** – Numerical operations
-- **Matplotlib** – Data visualization
-- **Seaborn** – Statistical visualization
-- **Scikit-learn** – Machine-learning pipelines, classification models, and model evaluation
-- **Jupyter Notebook / Google Colab** – Development and execution environment
-- **Visual Studio Code** – Local development and project management
+-   **Python** -- Core programming language
+-   **Pandas** -- Data manipulation and analysis
+-   **NumPy** -- Numerical operations
+-   **Matplotlib** -- Data visualization
+-   **Seaborn** -- Statistical visualization
+-   **Jupyter Notebook / Google Colab** -- Notebook execution
+-   **Visual Studio Code** -- Local development
 
 ## Project Workflow
 
-### 1. Business Understanding and Dataset Description
+### 1. Problem Statement and Business Understanding
 
-- Define the business problem and project objectives.
-- Identify the target variable and relevant business questions.
-- Understand the dataset structure and available attributes.
+-   Define the employee attrition analysis problem.
+-   Establish the objectives and descriptive questions to be explored.
+-   Identify the target column and relevant HR attributes.
 
-### 2. Initial Data Exploration
+### 2. Dataset Description and Loading
 
-- Inspect dataset dimensions, column names, and data types.
-- Generate descriptive statistics.
-- Examine the distribution of the target variable.
-- Understand the overall composition of the employee records.
+-   Load the employee-level dataset.
+-   Review its dimensions, columns, and data types.
+-   Understand the target variable and the available employee
+    attributes.
 
-### 3. Data Cleaning and Preprocessing
+### 3. Initial Data Exploration
 
-- Identify missing values and duplicate records.
-- Convert date-related columns into datetime format.
-- Validate date fields and employment timelines.
-- Examine potentially implausible employee records.
-- Check categorical consistency and numerical ranges.
-- Inspect salary and compensation-related fields.
-- Preserve values that may be legitimately missing rather than automatically deleting or imputing them.
+-   Inspect the dataset structure and descriptive statistics.
+-   Examine missing values across columns.
+-   Check for duplicate rows and duplicate employee IDs.
+-   Review the distribution of active and terminated employee records.
 
-### 4. Feature Engineering
+### 4. Data Cleaning and Preprocessing
 
-Create derived variables to support descriptive analysis, including:
+-   Convert date-related columns into datetime format.
+-   Validate date fields and employment timelines.
+-   Identify potentially implausible employee records.
+-   Check employment-date inconsistencies.
+-   Review categorical data consistency.
+-   Validate numerical and salary-related fields.
+-   Recheck the dataset after cleaning.
+-   Retain meaningful missing values where they represent unavailable or
+    structurally inapplicable information.
 
-- Age groups
-- Tenure groups
-- Salary quartiles
-- Salary ratio
-- Promotion-related indicators
-- Years since the recorded last promotion
-- Readable employment-status labels
+### 5. Feature Engineering
 
-### 5. Exploratory Data Analysis (EDA)
+Create derived columns to support the exploratory analysis, including:
 
-Analyze employee attrition patterns through visualizations and grouped comparisons, including:
+-   Age groups
+-   Tenure groups
+-   Salary quartiles
+-   Salary ratio
+-   Promotion-related indicators
+-   Years since the recorded last promotion
+-   Readable employee-status labels
 
-- Overall active and terminated employee distribution
-- Recorded termination types and termination trends over time
-- Department-wise and job-role-wise attrition
-- Job level, function group, work arrangement, and employment type
-- Tenure and age-group comparisons
-- Gender, marital status, and education-related comparisons
-- Compensation and salary comparisons
-- Performance, engagement, manager effectiveness, promotion, learning, and leave-related measures
+### 6. Exploratory Data Analysis and Visualizations
 
-### 6. Correlation Analysis
+Explore and visualize employee attrition patterns through:
 
-- Examine correlations between selected numerical variables and the target variable.
-- Visualize relationships between numerical attributes.
-- Interpret correlation as association rather than causation.
+-   Overall active and terminated employee distribution
+-   Attrition by department and job role
+-   Attrition by job level and other employment characteristics
+-   Tenure-group comparisons
+-   Demographic comparisons
+-   Salary and compensation comparisons
+-   Performance and engagement measures
+-   Promotion-related comparisons
 
-### 7. Key Findings
+### 7. Correlation Analysis
 
-Summarize the main patterns observed during the analysis and highlight areas that may warrant further investigation.
+-   Examine correlations between selected numerical attributes.
+-   Visualize relationships between numerical variables and the
+    attrition indicator.
+-   Interpret correlations as associations, not evidence of cause and
+    effect.
 
-### 8. Exploratory Predictive Modelling
+### 8. Key Findings
 
-Evaluate classification models for distinguishing active and terminated employee records using selected workforce attributes.
+Summarize the main patterns observed in the dataset and identify areas
+that may warrant further investigation.
 
-The models considered are:
+### 9. Exporting the Analysis-Ready Dataset
 
-- Logistic Regression
-- Random Forest
-- Gradient Boosting
+The notebook prepares and exports an analysis-ready employee dataset
+containing the original fields and derived features created during the
+analysis. The exported file is named:
 
-The modelling workflow includes:
+`Employee_Attrition_Analysis_Ready.csv`
 
-- Training and test data separation
-- Numerical and categorical preprocessing pipelines
-- Missing-value imputation
-- Feature scaling and categorical encoding
-- Stratified cross-validation on the training data
-- Held-out test-set evaluation
-- Confusion matrix and classification report
-- ROC curve and ROC-AUC comparison
-- Permutation feature importance
+The file is saved in the notebook's working directory.
 
-Model performance is assessed using accuracy, precision, recall, F1-score, and ROC-AUC.
+## Current Project Structure
 
-**Important modelling limitation:** The dataset is a cross-sectional snapshot and does not provide a consistent historical prediction date for every employee attribute. Therefore, the models are used for exploratory retrospective classification of the available records. Their results should not be interpreted as validated forecasts of future employee attrition or used to make decisions about individual employees.
-
-### 9. Export
-
-Save the analysis-ready employee dataset, including the descriptive features created during the analysis, for further exploration and reproducibility.
-
-The notebook generates `Employee_Attrition_Analysis_Ready.csv` in its working directory. In Google Colab, the file is offered for download; in a local Jupyter Notebook or VS Code environment, it is saved to the current working directory.
-
-## Project Structure
-
-```text
+``` text
 Employee-Attrition-Analysis/
 │
 ├── data/
-│   ├── Employee_Attrition_Analysis_Dataset.csv
-│   └── Employee_Attrition_Cleaned.csv
+│   └── Employee_Attrition_Analysis_Dataset.csv
 │
 ├── notebook/
-│   └── Employee_Attrition_Analysis.ipynb
+│   └── Employee_Attrition_Analysis_EDA_Only.ipynb
 │
 ├── README.md
 └── requirements.txt
 ```
 
-`Employee_Attrition_Cleaned.csv` may be included if the cleaned dataset is part of the repository. The analysis-ready dataset is generated when the notebook is executed and does not need to be committed unless required for the project.
+The exact folder and file names may differ depending on how the project
+is organized in the local repository. The analysis-ready CSV is
+generated when the notebook is run.
 
-## Running the Project
-
-The notebook supports both **Google Colab** and **local Jupyter Notebook / VS Code** environments. The data-loading cell detects the environment automatically.
+## How to Run the Project
 
 ### Option 1: Google Colab
 
-1. Open the project notebook in Google Colab.
-2. Run the notebook cells from top to bottom.
-3. When prompted, upload `Employee_Attrition_Analysis_Dataset.csv`.
-4. Allow the notebook to complete the data exploration, visualizations, and model evaluation.
-5. The analysis-ready CSV file will be generated and offered for download.
+1.  Open the notebook in Google Colab.
+2.  Run the cells sequentially, from top to bottom.
+3.  If prompted, upload `Employee_Attrition_Analysis_Dataset.csv`.
+4.  Review the data-cleaning outputs, analysis summaries, and
+    visualizations.
+5.  The analysis-ready CSV is generated at the end of the notebook.
 
-### Option 2: Local Jupyter Notebook / VS Code
+### Option 2: Jupyter Notebook or Visual Studio Code
 
-1. Clone or download this repository.
-2. Install the required Python libraries listed in `requirements.txt`.
-3. Keep `Employee_Attrition_Analysis_Dataset.csv` in the `data/` folder.
-4. Open the notebook using Jupyter Notebook, JupyterLab, or VS Code.
-5. Run the notebook cells sequentially.
-
-The notebook checks the following common locations for the dataset:
-
-- `data/Employee_Attrition_Analysis_Dataset.csv`
-- `../data/Employee_Attrition_Analysis_Dataset.csv`
-- `Employee_Attrition_Analysis_Dataset.csv` in the current working directory
-
-If the dataset is stored elsewhere, update the dataset path in the data-loading cell.
+1.  Clone or download the project repository.
+2.  Install the required Python libraries.
+3.  Place the dataset in the `data/` folder, or update the dataset path
+    in the notebook's data-loading section.
+4.  Open `Employee_Attrition_Analysis_EDA_Only.ipynb` in Jupyter
+    Notebook or VS Code.
+5.  Run all cells sequentially.
 
 ## Installation
 
 Install the required libraries using:
 
-```bash
+``` bash
 pip install -r requirements.txt
 ```
 
-A suggested `requirements.txt` is:
+The notebook uses the following Python libraries:
 
-```text
+``` text
 pandas
 numpy
 matplotlib
 seaborn
-scikit-learn
-openpyxl
-jupyter
 ```
 
-Google Colab already provides most of these libraries. If a required library is unavailable, install it in a notebook cell using `%pip install package-name`.
+If needed, install them directly using:
 
-## Project Repository
-
-**GitHub Repository:**  
-[Add your project GitHub repository link here]
-
-## Project Status
-
-The project includes business understanding, dataset exploration, data cleaning and validation, feature engineering, exploratory data analysis, visualizations, correlation analysis, key findings, and exploratory classification modelling.
-
-The analysis is intended as an academic data analytics project. Further work could include collecting time-stamped historical employee snapshots, defining a clear prediction horizon, and validating models using time-based evaluation before considering any prospective attrition prediction use case.
+``` bash
+pip install pandas numpy matplotlib seaborn
+```
 
 ## Notes and Limitations
 
-- This project uses synthetic data generated for educational and analytical purposes. It does not represent actual employees or a real organization.
-- The proportion of terminated records in the dataset should not automatically be interpreted as an annual attrition rate.
-- Group-level differences and correlations indicate associations; they do not establish causation.
-- Some missing values may be meaningful, such as a missing termination date for an active employee.
-- The dataset does not establish when every employee attribute was recorded. This limits the ability to determine whether all model features would have been available before an employee's termination.
-- Machine-learning results are exploratory and should not be used to make or automate decisions about individual employees.
+-   The dataset is synthetic and does not represent actual employees or
+    a real organization.
+-   The percentage of terminated records in this dataset should not
+    automatically be interpreted as an annual employee attrition rate.
+-   Missing values may be meaningful. For example, an active employee
+    may not have a termination date.
+-   Some records or values may require cautious interpretation because
+    the dataset is synthetic.
+-   Differences between employee groups and correlations show
+    associations in the available data; they do not establish causation.
+-   The analysis is descriptive and does not predict which employees may
+    leave in the future.
+-   The notebook and project status described here cover the work
+    completed up to exploratory data analysis, correlation analysis, key
+    findings, and preparation of the analysis-ready dataset.
+
+## Project Status
+
+**Completed within the current scope:**
+
+-   Business understanding and problem definition
+-   Dataset loading and initial exploration
+-   Missing-value and duplicate analysis
+-   Data cleaning and preprocessing
+-   Feature engineering
+-   Exploratory data analysis and visualizations
+-   Correlation analysis
+-   Key findings
+-   Analysis-ready dataset export
+
+**Not included in the current scope:** predictive modelling, model
+training, and model evaluation.
