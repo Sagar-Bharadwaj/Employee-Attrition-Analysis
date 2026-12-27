@@ -1,0 +1,24 @@
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "INVALID_INPUT",
+    "message": "Rejected identifier, target, outcome or sensitive field(s): ['Age']."
+  },
+  "metadata": {
+    "required_features": [
+      "DepartmentName",
+      "FunctionGroup",
+      "JobTitle",
+      "JobLevel",
+      "Exempt",
+      "LocationName",
+      "State",
+      "Region",
+      "WorkerType",
+      "EmploymentType",
+      "FTE",
+      "RemoteStatus"
+    ]
+  }
+}

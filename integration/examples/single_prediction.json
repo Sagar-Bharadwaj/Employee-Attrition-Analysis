@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "data": {
+    "attrition_score": 0.14103689838925895,
+    "classification": 1,
+    "threshold": 0.1,
+    "positive_class": 1,
+    "record_scope": "Synthetic retrospective analysis; not a verified forecast for a current employee.",
+    "limitations": [
+      "The dataset is synthetic and retrospective.",
+      "This score is not a verified forecast for a current employee.",
+      "Model performance is modest; do not use this score alone for employment decisions."
+    ]
+  },
+  "error": null,
+  "metadata": {
+    "model_version": "employee-attrition-gb-1.0.0",
+    "selected_model": "Gradient Boosting",
+    "probability_calibrated": false
+  }
+}

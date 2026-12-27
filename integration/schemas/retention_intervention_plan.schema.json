@@ -1,0 +1,231 @@
+{
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "error",
+    "metadata"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "plan_id",
+        "employee_record_id",
+        "record_scope",
+        "model_assessment",
+        "source_recommendation",
+        "proposed_interventions",
+        "unmatched_recommendation_categories",
+        "approval_status",
+        "human_review_required",
+        "plan_created_at",
+        "storage_scope"
+      ],
+      "properties": {
+        "plan_id": {
+          "type": "string"
+        },
+        "employee_record_id": {
+          "type": "string",
+          "pattern": "^(TEST-[0-9]{6}|ANONYMOUS(?:-[A-Z0-9_-]+)?)$"
+        },
+        "record_scope": {
+          "type": "string"
+        },
+        "model_assessment": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "source_recommendation": {
+          "type": "object"
+        },
+        "proposed_interventions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "intervention_id",
+              "category",
+              "intervention_name",
+              "description",
+              "objective",
+              "source_recommendations",
+              "success_indicators",
+              "suggested_follow_up_days",
+              "date_proposed",
+              "date_approved",
+              "date_started",
+              "date_completed",
+              "follow_up_date",
+              "status",
+              "approved_by",
+              "assigned_hr_owner",
+              "outcome",
+              "required_approval",
+              "limitations",
+              "human_review_required"
+            ],
+            "properties": {
+              "intervention_id": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string"
+              },
+              "intervention_name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "objective": {
+                "type": "string"
+              },
+              "source_recommendations": {
+                "type": "array"
+              },
+              "success_indicators": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "suggested_follow_up_days": {
+                "type": "integer"
+              },
+              "date_proposed": {
+                "type": "string",
+                "format": "date"
+              },
+              "date_approved": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "date_started": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "date_completed": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "follow_up_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "status": {
+                "enum": [
+                  "Proposed",
+                  "Pending Approval",
+                  "Approved",
+                  "In Progress",
+                  "Completed",
+                  "Declined",
+                  "Cancelled"
+                ]
+              },
+              "approved_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "assigned_hr_owner": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "required_approval": {
+                "type": "string"
+              },
+              "limitations": {
+                "type": "string"
+              },
+              "human_review_required": {
+                "const": true
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "unmatched_recommendation_categories": {
+          "type": "array"
+        },
+        "approval_status": {
+          "enum": [
+            "Proposed",
+            "Pending Approval",
+            "Approved",
+            "In Progress",
+            "Completed",
+            "Declined",
+            "Cancelled"
+          ]
+        },
+        "human_review_required": {
+          "const": true
+        },
+        "plan_created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "storage_scope": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "retention_intervention_plan.schema.json",
+  "title": "RetentionInterventionPlan"
+}

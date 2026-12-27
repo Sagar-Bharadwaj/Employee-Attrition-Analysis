@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "error_response.schema.json",
+  "title": "StandardErrorResponse",
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "error",
+    "metadata"
+  ],
+  "properties": {
+    "success": {
+      "const": false
+    },
+    "data": {},
+    "error": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

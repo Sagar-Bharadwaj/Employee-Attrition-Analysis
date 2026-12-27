@@ -1,0 +1,169 @@
+{
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "error",
+    "metadata"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "scenario_id",
+        "record_scope",
+        "hypothetical",
+        "scenario_changes",
+        "baseline_assessment",
+        "scenario_assessment",
+        "score_difference",
+        "absolute_score_difference",
+        "score_difference_percentage_points",
+        "classification_changed",
+        "changed_features",
+        "unchanged_features",
+        "interpretation",
+        "causal_notice",
+        "limitations"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string"
+        },
+        "record_scope": {
+          "type": "string"
+        },
+        "hypothetical": {
+          "const": true
+        },
+        "scenario_changes": {
+          "type": "object"
+        },
+        "baseline_assessment": {
+          "type": "object",
+          "required": [
+            "attrition_score",
+            "classification",
+            "threshold"
+          ],
+          "properties": {
+            "attrition_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "classification": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "scenario_assessment": {
+          "type": "object",
+          "required": [
+            "attrition_score",
+            "classification",
+            "threshold"
+          ],
+          "properties": {
+            "attrition_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "classification": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            },
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "score_difference": {
+          "type": "number"
+        },
+        "absolute_score_difference": {
+          "type": "number",
+          "minimum": 0
+        },
+        "score_difference_percentage_points": {
+          "type": "number"
+        },
+        "classification_changed": {
+          "type": "boolean"
+        },
+        "changed_features": {
+          "type": "array"
+        },
+        "unchanged_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interpretation": {
+          "type": "string"
+        },
+        "causal_notice": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "what_if_scenario_response.schema.json",
+  "title": "WhatIfScenarioResponse"
+}

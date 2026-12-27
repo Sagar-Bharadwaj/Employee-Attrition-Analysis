@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "error",
+    "metadata"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "attrition_score",
+        "classification",
+        "threshold",
+        "positive_class",
+        "record_scope",
+        "limitations"
+      ],
+      "properties": {
+        "attrition_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "classification": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "positive_class": {
+          "const": 1
+        },
+        "record_scope": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "prediction_response.schema.json",
+  "title": "PredictionResponse"
+}

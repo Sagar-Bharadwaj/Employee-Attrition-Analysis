@@ -215,6 +215,89 @@ The project includes business understanding, dataset exploration, data cleaning 
 
 The analysis is intended as an academic data analytics project. Further work could include collecting time-stamped historical employee snapshots, defining a clear prediction horizon, and validating models using time-based evaluation before considering any prospective attrition prediction use case.
 
+## Current Project Architecture and Status
+
+The current working notebook is `notebook/Employee_Attrition_Analysis.ipynb`. It preserves the original EDA and adds the selected model plus Stages 1–5. The model is the existing Gradient Boosting pipeline with preprocessing and a validation-selected threshold of 0.10. The backend loads its fitted artifact; normal prediction requests do not retrain.
+
+```text
+backend/
+├── artifacts/
+│   ├── attrition_model_v1.joblib
+│   ├── model_metadata.json
+│   └── notebook_prediction_fixtures.json
+├── config.py
+├── explainability.py
+├── interventions.py
+├── prediction.py
+├── recommendations.py
+├── scenario_analysis.py
+├── schemas.py
+├── tests/test_backend.py
+└── README.md
+
+integration/
+├── documentation/
+│   ├── BACKEND_FRONTEND_CONTRACT.md
+│   ├── DASHBOARD_INTEGRATION_GUIDE.md
+│   └── backend_functions.json
+├── examples/
+└── schemas/
+
+notebook/Employee_Attrition_Analysis.ipynb
+data/model_explainability/
+data/hr_recommendations/
+data/retention_interventions/
+data/what_if_analysis/
+```
+
+The `integration/` directory is a handoff package for a separate dashboard developer. It contains contracts, JSON Schemas, anonymous examples, and schema/function validation tests. No dashboard, frontend, UI, or HTTP API is included.
+
+## Explainability, Recommendations, and Interventions
+
+Stage 1 provides held-out global permutation importance and anonymous employee-level approximate interventional Shapley contributions. Importances and contributions describe fitted-model behavior; they do not establish causal factors.
+
+Stage 2 provides optional Google Gemini recommendations through the `google-genai` SDK. The API key is read from the environment variable `GEMINI_API_KEY`. Without credentials, the backend reports `SERVICE_UNAVAILABLE`; it does not invent or label mock text as genuine output. Human review remains required.
+
+Stage 3 maps explicit recommendation categories to voluntary intervention options. Plans start Proposed and require a human approval transition. The backend currently stores plans in process memory, not durable storage. Interventions are not proven retention strategies; descriptive tracking does not establish effectiveness.
+
+## What-if Analysis
+
+Stage 4 applies valid hypothetical changes to the fitted model inputs and compares the resulting model scores. **A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.** Scenario scores are sensitivity experiments, not real outcomes or causal effects.
+
+## Reusable Backend
+
+`backend/` exposes single and batch prediction, local/global explainability, optional Gemini recommendations, retention plan tracking, scenario comparison, feature sensitivity, and a unified `analyze_employee` function. Responses use JSON-compatible `success`, `data`, `error`, and `metadata` fields. See [`backend/README.md`](backend/README.md) for Python usage and [`integration/documentation/DASHBOARD_INTEGRATION_GUIDE.md`](integration/documentation/DASHBOARD_INTEGRATION_GUIDE.md) for the framework-neutral handoff.
+
+The serialized estimator includes its fitted preprocessing pipeline. Its metadata records model version, selected features, positive class, threshold, package versions, and checksum. Load only the trusted project artifact. It was exported with Python 3.14.2 and scikit-learn 1.9.1; compatibility rules are enforced by `backend.load_model()`.
+
+## Installation and Tests
+
+Install dependencies from the project root:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Run the backend and integration suites:
+
+```bash
+python -m unittest discover -s backend/tests -v
+python -m unittest discover -s integration/tests -v
+```
+
+The backend test suite verifies the saved model in a fresh process and compares predictions with 24 anonymous notebook fixtures. Integration tests validate every published example against its JSON Schema, check documented function names, test error and missing-Gemini behavior, and scan exported examples for sensitive fields and credentials.
+
+## Known Limitations
+
+- The dataset is synthetic and cross-sectional. Scores are retrospective assessments, not verified forecasts for current employees.
+- Predictive performance is modest, and the selected model is not calibrated. A score is not certainty.
+- Feature importance and local contributions do not establish causes.
+- Gemini recommendations require human review and can be unavailable when credentials, SDK access, quota, or a supported model are missing.
+- Retention plans are process-local and are lost on restart until a durable store is added by the application team.
+- Interventions are not validated as effective retention strategies.
+- What-if changes measure model sensitivity, not real-world intervention effects.
+- Predictions, explanations, recommendations, interventions, and scenario results must never be used alone for employment decisions.
+
 ## Notes and Limitations
 
 - This project uses synthetic data generated for educational and analytical purposes. It does not represent actual employees or a real organization.

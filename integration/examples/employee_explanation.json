@@ -1,0 +1,83 @@
+{
+  "success": true,
+  "data": {
+    "record_scope": "Synthetic retrospective analysis; not a verified forecast for a current employee.",
+    "predicted_attrition_score": 0.14103689838925895,
+    "base_positive_class_score": 0.0800482554519772,
+    "contributions": [
+      {
+        "feature": "DepartmentName",
+        "observed_value": "HR",
+        "model_contribution": -0.002314155573176194
+      },
+      {
+        "feature": "FunctionGroup",
+        "observed_value": "Corporate",
+        "model_contribution": 0.0
+      },
+      {
+        "feature": "JobTitle",
+        "observed_value": "HR Coordinator",
+        "model_contribution": 0.02012266106729139
+      },
+      {
+        "feature": "JobLevel",
+        "observed_value": 1,
+        "model_contribution": 0.03628360554796995
+      },
+      {
+        "feature": "Exempt",
+        "observed_value": false,
+        "model_contribution": 0.009517467614729094
+      },
+      {
+        "feature": "LocationName",
+        "observed_value": "Phoenix",
+        "model_contribution": -0.00043113906463743395
+      },
+      {
+        "feature": "State",
+        "observed_value": "AZ",
+        "model_contribution": -0.0003346673230034507
+      },
+      {
+        "feature": "Region",
+        "observed_value": "West",
+        "model_contribution": -0.0009781270404577167
+      },
+      {
+        "feature": "WorkerType",
+        "observed_value": "Employee",
+        "model_contribution": -0.0006240446647237828
+      },
+      {
+        "feature": "EmploymentType",
+        "observed_value": "Regular",
+        "model_contribution": 0.0
+      },
+      {
+        "feature": "FTE",
+        "observed_value": 1.0,
+        "model_contribution": 0.0
+      },
+      {
+        "feature": "RemoteStatus",
+        "observed_value": "Onsite",
+        "model_contribution": -0.00025295762671011246
+      }
+    ],
+    "reconstruction_residual": 0.0,
+    "method": "Approximate interventional Shapley with training-only background",
+    "paths_evaluated": 16,
+    "interpretation": "Contributions describe how this fitted model score changes relative to a training background; they do not establish causes or employee intent.",
+    "limitations": [
+      "The synthetic dataset and model are retrospective.",
+      "The model may learn weak or spurious relationships.",
+      "Model scores and explanations do not establish causes; predictions must not be used alone for employment decisions."
+    ]
+  },
+  "error": null,
+  "metadata": {
+    "model_version": "employee-attrition-gb-1.0.0"
+  }
+}

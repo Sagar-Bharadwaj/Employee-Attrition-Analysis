@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scenario_comparison_response.schema.json",
+  "title": "ScenarioComparisonResponse",
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "error",
+    "metadata"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "record_scope",
+        "scenarios",
+        "interpretation",
+        "causal_notice"
+      ],
+      "properties": {
+        "record_scope": {
+          "type": "string"
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "scenario_name",
+              "success",
+              "data",
+              "error",
+              "metadata"
+            ],
+            "properties": {
+              "scenario_name": {
+                "type": "string"
+              },
+              "success": {
+                "type": "boolean"
+              },
+              "data": {
+                "oneOf": [
+                  {
+                    "$ref": "what_if_scenario_response.schema.json#/properties/data"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "error": {
+                "oneOf": [
+                  {
+                    "$ref": "error_response.schema.json#/properties/error"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "metadata": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "interpretation": {
+          "type": "string"
+        },
+        "causal_notice": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "oneOf": [
+        {
+          "$ref": "error_response.schema.json#/properties/error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,234 @@
+{
+  "project_title": "Employee Attrition Analysis",
+  "constraint_basis": "Observed non-missing values in the training partition; categorical values must be present in training. Numerical bounds are inclusive and invalid values are rejected without clipping.",
+  "permitted_model_features": [
+    "DepartmentName",
+    "FunctionGroup",
+    "JobTitle",
+    "JobLevel",
+    "Exempt",
+    "LocationName",
+    "State",
+    "Region",
+    "WorkerType",
+    "EmploymentType",
+    "FTE",
+    "RemoteStatus"
+  ],
+  "feature_constraints": {
+    "DepartmentName": {
+      "kind": "categorical",
+      "accepted_values": [
+        "Operations",
+        "Engineering",
+        "Customer Support",
+        "HR",
+        "Marketing",
+        "Product",
+        "Sales",
+        "IT",
+        "Finance",
+        "Executive",
+        "Legal"
+      ],
+      "source": "Distinct non-missing categories observed in the training partition."
+    },
+    "FunctionGroup": {
+      "kind": "categorical",
+      "accepted_values": [
+        "Business",
+        "Technical",
+        "Corporate"
+      ],
+      "source": "Distinct non-missing categories observed in the training partition."
+    },
+    "JobTitle": {
+      "kind": "categorical",
+      "accepted_values": [
+        "Operations Analyst",
+        "Operations Manager",
+        "Software Engineer I",
+        "Customer Support Representative",
+        "Senior Software Engineer",
+        "HR Coordinator",
+        "Director of Customer Support",
+        "Marketing Specialist",
+        "Product Analyst",
+        "Sales Manager",
+        "Software Engineer II",
+        "Sales Development Representative",
+        "Product Manager",
+        "Customer Support Manager",
+        "Systems Administrator",
+        "Digital Marketing Manager",
+        "Financial Analyst",
+        "Director of Sales",
+        "Senior Financial Analyst",
+        "IT Manager",
+        "Account Executive",
+        "Marketing Director",
+        "Director of Product",
+        "Chief Executive Officer",
+        "IT Support Specialist",
+        "HR Generalist",
+        "Director of HR",
+        "Engineering Manager",
+        "Finance Manager",
+        "General Counsel",
+        "Senior Product Manager",
+        "Legal Analyst",
+        "Director of Engineering",
+        "Vice President",
+        "HR Business Partner",
+        "Director of Operations",
+        "Corporate Counsel",
+        "Director of Finance",
+        "Chief Operating Officer",
+        "HR Manager"
+      ],
+      "source": "Distinct non-missing categories observed in the training partition."
+    },
+    "JobLevel": {
+      "kind": "integer",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "bounds_inclusive": true,
+      "source": "Observed non-missing training-partition range; no clipping is applied.",
+      "semantic_constraint": "JobLevel must be a whole-number level observed in training.",
+      "accepted_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    "Exempt": {
+      "kind": "boolean",
+      "accepted_values": [
+        false,
+        true
+      ],
+      "source": "Training partition dtype and the model feature meaning."
+    },
+    "LocationName": {
+      "kind": "categorical",
+      "accepted_values": [
+        "Chicago",
+        "Remote-East",
+        "Seattle",
+        "Denver",
+        "Nashville",
+        "Austin",
+        "Phoenix",
+        "Miami",
+        "Las Vegas",
+        "Remote-Central",
+        "Atlanta",
+        "Remote-West"
+      ],
+      "source": "Distinct non-missing categories observed in the training partition."
+    },
+    "State": {
+      "kind": "categorical",
+      "accepted_values": [
+        "IL",
+        "Remote",
+        "WA",
+        "CO",
+        "TN",
+        "TX",
+        "AZ",
+        "FL",
+        "NV",
+        "GA"
+      ],
+      "source": "Distinct non-missing categories observed in the training partition."
+    },
+    "Region": {
+      "kind": "categorical",
+      "accepted_values": [
+        "Midwest",
+        "East",
+        "West",
+        "South",
+        "Central"
+      ],
+      "source": "Distinct non-missing categories observed in the training partition."
+    },
+    "WorkerType": {
+      "kind": "categorical",
+      "accepted_values": [
+        "Employee",
+        "Contractor"
+      ],
+      "source": "Distinct non-missing categories observed in the training partition."
+    },
+    "EmploymentType": {
+      "kind": "categorical",
+      "accepted_values": [
+        "Regular",
+        "Temporary"
+      ],
+      "source": "Distinct non-missing categories observed in the training partition."
+    },
+    "FTE": {
+      "kind": "number",
+      "minimum": 0.6,
+      "maximum": 1.0,
+      "bounds_inclusive": true,
+      "source": "Observed non-missing training-partition range; no clipping is applied.",
+      "semantic_constraint": "FTE must also be between 0 and 1 inclusive."
+    },
+    "RemoteStatus": {
+      "kind": "categorical",
+      "accepted_values": [
+        "Hybrid",
+        "Remote",
+        "Onsite"
+      ],
+      "source": "Distinct non-missing categories observed in the training partition."
+    }
+  },
+  "excluded_field_groups": {
+    "identifiers": [
+      "EmployeeID",
+      "FirstName",
+      "LastName",
+      "Email",
+      "ManagerID",
+      "ManagerName"
+    ],
+    "target_and_outcomes": [
+      "AttritionFlag",
+      "ActualAttritionFlag",
+      "EmploymentStatus",
+      "AttritionStatus",
+      "TerminationDate",
+      "TerminationType"
+    ],
+    "sensitive_attributes": [
+      "Gender",
+      "GenderIdentity",
+      "Ethnicity",
+      "Age",
+      "BirthDate",
+      "VeteranStatus",
+      "DisabilityStatus",
+      "MaritalStatus"
+    ]
+  },
+  "limitations": [
+    "The dataset is synthetic.",
+    "The model is trained on retrospective data.",
+    "Predictions are not verified forecasts for current employees.",
+    "Hypothetical feature changes are not causal interventions.",
+    "The model may learn spurious or weak relationships.",
+    "A lower model score does not prove an intervention would improve employee retention.",
+    "Scenario results must not be used alone for employment decisions."
+  ]
+}

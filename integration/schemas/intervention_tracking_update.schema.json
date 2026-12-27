@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "intervention_tracking_update.schema.json",
+  "title": "InterventionTrackingUpdate",
+  "type": "object",
+  "required": [
+    "plan_id",
+    "intervention_id",
+    "status"
+  ],
+  "properties": {
+    "plan_id": {
+      "type": "string"
+    },
+    "intervention_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "Proposed",
+        "Pending Approval",
+        "Approved",
+        "In Progress",
+        "Completed",
+        "Declined",
+        "Cancelled"
+      ]
+    },
+    "approved_by": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "Approved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "approved_by"
+        ]
+      }
+    }
+  ]
+}

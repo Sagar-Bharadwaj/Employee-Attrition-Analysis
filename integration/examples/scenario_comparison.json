@@ -1,0 +1,133 @@
+{
+  "success": true,
+  "data": {
+    "record_scope": "Synthetic retrospective analysis; not a verified forecast for a current employee.",
+    "scenarios": [
+      {
+        "scenario_name": "No input changes",
+        "success": true,
+        "data": {
+          "scenario_id": "SCEN-649647CD2FD0",
+          "record_scope": "Synthetic retrospective analysis; not a verified forecast for a current employee.",
+          "hypothetical": true,
+          "scenario_changes": {},
+          "baseline_assessment": {
+            "attrition_score": 0.14103689838925895,
+            "classification": 1,
+            "threshold": 0.1
+          },
+          "scenario_assessment": {
+            "attrition_score": 0.14103689838925895,
+            "classification": 1,
+            "threshold": 0.1
+          },
+          "score_difference": 0.0,
+          "absolute_score_difference": 0.0,
+          "score_difference_percentage_points": 0.0,
+          "classification_changed": false,
+          "changed_features": [],
+          "unchanged_features": [
+            "DepartmentName",
+            "FunctionGroup",
+            "JobTitle",
+            "JobLevel",
+            "Exempt",
+            "LocationName",
+            "State",
+            "Region",
+            "WorkerType",
+            "EmploymentType",
+            "FTE",
+            "RemoteStatus"
+          ],
+          "interpretation": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.",
+          "causal_notice": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.",
+          "limitations": [
+            "The dataset is synthetic and retrospective.",
+            "A lower model score is not evidence that an intervention will improve retention.",
+            "Do not use scenario results alone for employment decisions.",
+            "Model scores and explanations do not establish causes; predictions must not be used alone for employment decisions."
+          ]
+        },
+        "error": null,
+        "metadata": {
+          "model_version": "employee-attrition-gb-1.0.0"
+        }
+      },
+      {
+        "scenario_name": "JobLevel hypothetical change",
+        "success": true,
+        "data": {
+          "scenario_id": "SCEN-854FE46B43EC",
+          "record_scope": "Synthetic retrospective analysis; not a verified forecast for a current employee.",
+          "hypothetical": true,
+          "scenario_changes": {
+            "JobLevel": 2
+          },
+          "baseline_assessment": {
+            "attrition_score": 0.14103689838925895,
+            "classification": 1,
+            "threshold": 0.1
+          },
+          "scenario_assessment": {
+            "attrition_score": 0.1203806620145354,
+            "classification": 1,
+            "threshold": 0.1
+          },
+          "score_difference": -0.020656236374723552,
+          "absolute_score_difference": 0.020656236374723552,
+          "score_difference_percentage_points": -2.0656236374723553,
+          "classification_changed": false,
+          "changed_features": [
+            {
+              "feature": "JobLevel",
+              "original_value": 1,
+              "scenario_value": 2
+            }
+          ],
+          "unchanged_features": [
+            "DepartmentName",
+            "FunctionGroup",
+            "JobTitle",
+            "Exempt",
+            "LocationName",
+            "State",
+            "Region",
+            "WorkerType",
+            "EmploymentType",
+            "FTE",
+            "RemoteStatus"
+          ],
+          "interpretation": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.",
+          "causal_notice": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.",
+          "limitations": [
+            "The dataset is synthetic and retrospective.",
+            "A lower model score is not evidence that an intervention will improve retention.",
+            "Do not use scenario results alone for employment decisions.",
+            "Model scores and explanations do not establish causes; predictions must not be used alone for employment decisions."
+          ]
+        },
+        "error": null,
+        "metadata": {
+          "model_version": "employee-attrition-gb-1.0.0"
+        }
+      },
+      {
+        "scenario_name": "Invalid example safely rejected",
+        "success": false,
+        "data": null,
+        "error": {
+          "code": "INVALID_INPUT",
+          "message": "Rejected target, outcome, identifier or sensitive field(s): ['Age']."
+        },
+        "metadata": {}
+      }
+    ],
+    "interpretation": "Model sensitivity comparison only; the lowest score is not necessarily the best HR decision.",
+    "causal_notice": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease."
+  },
+  "error": null,
+  "metadata": {
+    "model_version": "employee-attrition-gb-1.0.0"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model_version": "employee-attrition-gb-1.0.0",
+  "artifact_file": "attrition_model_v1.joblib",
+  "model_sha256": "55efbb7ae231e779d6ed26e0ce2da3fd232d7fd71b2626c8a9eb499d430224b0",
+  "selected_model": "Gradient Boosting",
+  "probability_calibrated": false,
+  "probability_method": "uncalibrated (calibration did not improve validation Brier score)",
+  "positive_class": 1,
+  "target": "AttritionFlag",
+  "threshold": 0.1,
+  "features": [
+    "DepartmentName",
+    "FunctionGroup",
+    "JobTitle",
+    "JobLevel",
+    "Exempt",
+    "LocationName",
+    "State",
+    "Region",
+    "WorkerType",
+    "EmploymentType",
+    "FTE",
+    "RemoteStatus"
+  ],
+  "package_versions": {
+    "python": "3.14.2",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "numpy": "2.3.5",
+    "pandas": "3.0.3"
+  },
+  "python_major": 3,
+  "record_scope": "Synthetic retrospective model; not a verified current-employee forecast.",
+  "training_scope": "Existing notebook fitted estimator from the training/tuning partition; no new fit in this export.",
+  "serialization": "joblib; load only this trusted project artifact."
+}

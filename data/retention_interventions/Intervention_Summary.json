@@ -1,0 +1,71 @@
+{
+  "project_title": "Employee Attrition Analysis",
+  "file_scope": "Summary of the anonymous mocked offline example plan only; no outcome records are included.",
+  "generation_source": "mocked_offline_test_data",
+  "genuine_gemini_output": false,
+  "summary": {
+    "plan_id": "PLAN-D1ECFE21247C",
+    "employee_record_id": "TEST-000001",
+    "record_scope": "Retrospective synthetic test record; not verified current.",
+    "intervention_count": 1,
+    "status_counts": {
+      "Approved": 0,
+      "Cancelled": 0,
+      "Completed": 0,
+      "Declined": 0,
+      "In Progress": 0,
+      "Pending Approval": 0,
+      "Proposed": 1
+    },
+    "approval_status": "Proposed",
+    "outcome_records": 0,
+    "human_review_required": true,
+    "interpretation": "Process summary only; does not establish intervention effectiveness or causation."
+  },
+  "evaluation": {
+    "plan_id": "PLAN-D1ECFE21247C",
+    "minimum_observations_for_rates": 5,
+    "proposed_count": 1,
+    "decision_count": 0,
+    "approval_rate": null,
+    "completion_rate": null,
+    "follow_up_completion_rate": null,
+    "participation_rate": null,
+    "participation_observation_count": 0,
+    "mean_employee_feedback_rating": null,
+    "feedback_rating_count": 0,
+    "outcomes_by_category": {
+      "Career Development": {
+        "count": 1,
+        "status_counts": {
+          "Approved": 0,
+          "Cancelled": 0,
+          "Completed": 0,
+          "Declined": 0,
+          "In Progress": 0,
+          "Pending Approval": 0,
+          "Proposed": 1
+        },
+        "outcome_records": 0
+      }
+    },
+    "insufficient_data_for_rates": true,
+    "causal_effectiveness_claim": false,
+    "interpretation": "Descriptive process measures only. Observed changes, feedback and actual attrition outcomes are kept distinct; no causal effectiveness is inferred."
+  },
+  "library_categories": [
+    "Career Development",
+    "Compensation and Benefits Review",
+    "Learning and Skill Development",
+    "Manager-Employee Communication",
+    "Recognition and Employee Engagement",
+    "Role Clarity and Responsibility Alignment",
+    "Workload and Work-Life Balance",
+    "Workplace Flexibility and Support"
+  ],
+  "limitations": [
+    "Synthetic retrospective record; not a verified current employee.",
+    "No intervention outcomes are fabricated or included.",
+    "Process indicators do not establish causal effectiveness."
+  ]
+}

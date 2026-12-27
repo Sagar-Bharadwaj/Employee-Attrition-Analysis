@@ -1,0 +1,81 @@
+{
+  "success": true,
+  "data": {
+    "plan_id": "PLAN-CB2AE87836DA",
+    "employee_record_id": "ANONYMOUS-TEST",
+    "record_scope": "Synthetic retrospective analysis; not a verified forecast for a current employee.",
+    "model_assessment": {
+      "attrition_score": 0.14103689838925895,
+      "classification": 1,
+      "threshold": 0.1
+    },
+    "source_recommendation": {
+      "employee_record_id": "ANONYMOUS-TEST",
+      "generation_source": "offline_synthetic_example",
+      "genuine_gemini_output": false,
+      "human_review_required": true,
+      "model_assessment": {
+        "attrition_score": 0.14103689838925895,
+        "classification": 1,
+        "threshold": 0.1
+      },
+      "recommended_interventions": [
+        {
+          "category": "Career Development",
+          "action": "Offer a voluntary career development conversation.",
+          "objective": "Ask whether the employee would like to discuss development options.",
+          "suggested_follow_up_days": 30,
+          "priority": "Medium",
+          "rationale": "JobLevel contributes to the model score; this is not evidence of dissatisfaction or a cause."
+        }
+      ],
+      "limitations": [
+        "Synthetic retrospective fixture, not a genuine Gemini output.",
+        "Model contributions do not establish causation."
+      ]
+    },
+    "proposed_interventions": [
+      {
+        "intervention_id": "INT-CAREER-01",
+        "category": "Career Development",
+        "intervention_name": "Voluntary career conversation",
+        "description": "Offer a discussion about professional interests and possible development paths.",
+        "objective": "Understand employee-stated goals and consider relevant development options.",
+        "source_recommendations": [
+          {
+            "category": "Career Development",
+            "action": "Offer a voluntary career development conversation.",
+            "objective": "Ask whether the employee would like to discuss development options.",
+            "suggested_follow_up_days": 30,
+            "priority": "Medium",
+            "rationale": "JobLevel contributes to the model score; this is not evidence of dissatisfaction or a cause."
+          }
+        ],
+        "success_indicators": [
+          "Conversation offered and participation choice recorded",
+          "Employee-stated next step recorded if volunteered"
+        ],
+        "suggested_follow_up_days": 30,
+        "date_proposed": "2026-12-27",
+        "date_approved": null,
+        "date_started": null,
+        "date_completed": null,
+        "follow_up_date": null,
+        "status": "Proposed",
+        "approved_by": null,
+        "assigned_hr_owner": "",
+        "outcome": null,
+        "required_approval": "HR reviewer and employee consent to participate",
+        "limitations": "A model contribution does not show dissatisfaction or intent to leave.",
+        "human_review_required": true
+      }
+    ],
+    "unmatched_recommendation_categories": [],
+    "approval_status": "Proposed",
+    "human_review_required": true,
+    "plan_created_at": "2026-12-27T04:19:10.207948+00:00",
+    "storage_scope": "In-process memory only; not durable across process restart."
+  },
+  "error": null,
+  "metadata": {}
+}

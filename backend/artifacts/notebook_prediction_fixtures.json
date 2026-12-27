@@ -1,0 +1,486 @@
+{
+  "fixture_scope": "Anonymous retrospective held-out synthetic records; no actual outcomes included.",
+  "model_version": "employee-attrition-gb-1.0.0",
+  "records": [
+    {
+      "employee_record_id": "TEST-000001",
+      "employee_data": {
+        "DepartmentName": "HR",
+        "FunctionGroup": "Corporate",
+        "JobTitle": "HR Coordinator",
+        "JobLevel": 1,
+        "Exempt": false,
+        "LocationName": "Phoenix",
+        "State": "AZ",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.14103689838925895,
+      "expected_classification": 1,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000002",
+      "employee_data": {
+        "DepartmentName": "IT",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Systems Administrator",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Miami",
+        "State": "FL",
+        "Region": "South",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Hybrid"
+      },
+      "expected_attrition_score": 0.09856535496070731,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000003",
+      "employee_data": {
+        "DepartmentName": "Operations",
+        "FunctionGroup": "Business",
+        "JobTitle": "Operations Analyst",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Remote-East",
+        "State": "Remote",
+        "Region": "East",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 0.8,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.09244618849734977,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000004",
+      "employee_data": {
+        "DepartmentName": "IT",
+        "FunctionGroup": "Technical",
+        "JobTitle": "IT Support Specialist",
+        "JobLevel": 1,
+        "Exempt": false,
+        "LocationName": "Austin",
+        "State": "TX",
+        "Region": "South",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.11934172900998166,
+      "expected_classification": 1,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000005",
+      "employee_data": {
+        "DepartmentName": "Product",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Product Analyst",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Austin",
+        "State": "TX",
+        "Region": "South",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Hybrid"
+      },
+      "expected_attrition_score": 0.09244618849734977,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000006",
+      "employee_data": {
+        "DepartmentName": "Engineering",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Engineering Manager",
+        "JobLevel": 4,
+        "Exempt": true,
+        "LocationName": "Miami",
+        "State": "FL",
+        "Region": "South",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Remote"
+      },
+      "expected_attrition_score": 0.0502060688219552,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000007",
+      "employee_data": {
+        "DepartmentName": "Product",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Product Manager",
+        "JobLevel": 3,
+        "Exempt": true,
+        "LocationName": "Atlanta",
+        "State": "GA",
+        "Region": "South",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.07361053873041731,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000008",
+      "employee_data": {
+        "DepartmentName": "Marketing",
+        "FunctionGroup": "Business",
+        "JobTitle": "Marketing Specialist",
+        "JobLevel": 1,
+        "Exempt": true,
+        "LocationName": "Las Vegas",
+        "State": "NV",
+        "Region": "West",
+        "WorkerType": "Contractor",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Hybrid"
+      },
+      "expected_attrition_score": 0.11369619608368277,
+      "expected_classification": 1,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000009",
+      "employee_data": {
+        "DepartmentName": "Engineering",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Software Engineer I",
+        "JobLevel": 1,
+        "Exempt": true,
+        "LocationName": "Las Vegas",
+        "State": "NV",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Hybrid"
+      },
+      "expected_attrition_score": 0.10736932619433515,
+      "expected_classification": 1,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000010",
+      "employee_data": {
+        "DepartmentName": "Executive",
+        "FunctionGroup": "Corporate",
+        "JobTitle": "Vice President",
+        "JobLevel": 8,
+        "Exempt": true,
+        "LocationName": "Seattle",
+        "State": "WA",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 0.8,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.04505573143285526,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000011",
+      "employee_data": {
+        "DepartmentName": "Marketing",
+        "FunctionGroup": "Business",
+        "JobTitle": "Marketing Specialist",
+        "JobLevel": 1,
+        "Exempt": true,
+        "LocationName": "Nashville",
+        "State": "TN",
+        "Region": "South",
+        "WorkerType": "Employee",
+        "EmploymentType": "Temporary",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.10890256305966309,
+      "expected_classification": 1,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000012",
+      "employee_data": {
+        "DepartmentName": "Engineering",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Senior Software Engineer",
+        "JobLevel": 3,
+        "Exempt": true,
+        "LocationName": "Phoenix",
+        "State": "AZ",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Hybrid"
+      },
+      "expected_attrition_score": 0.07253373273656077,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000013",
+      "employee_data": {
+        "DepartmentName": "Engineering",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Software Engineer II",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Atlanta",
+        "State": "GA",
+        "Region": "South",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 0.8,
+        "RemoteStatus": "Hybrid"
+      },
+      "expected_attrition_score": 0.09244618849734977,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000014",
+      "employee_data": {
+        "DepartmentName": "Engineering",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Software Engineer I",
+        "JobLevel": 1,
+        "Exempt": true,
+        "LocationName": "Phoenix",
+        "State": "AZ",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Hybrid"
+      },
+      "expected_attrition_score": 0.10736932619433515,
+      "expected_classification": 1,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000015",
+      "employee_data": {
+        "DepartmentName": "Product",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Product Analyst",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Las Vegas",
+        "State": "NV",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.09112094876274705,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000016",
+      "employee_data": {
+        "DepartmentName": "Engineering",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Software Engineer I",
+        "JobLevel": 1,
+        "Exempt": true,
+        "LocationName": "Las Vegas",
+        "State": "NV",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.10736932619433515,
+      "expected_classification": 1,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000017",
+      "employee_data": {
+        "DepartmentName": "Finance",
+        "FunctionGroup": "Corporate",
+        "JobTitle": "Senior Financial Analyst",
+        "JobLevel": 3,
+        "Exempt": true,
+        "LocationName": "Chicago",
+        "State": "IL",
+        "Region": "Midwest",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 0.8,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.07361053873041731,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000018",
+      "employee_data": {
+        "DepartmentName": "Engineering",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Director of Engineering",
+        "JobLevel": 6,
+        "Exempt": true,
+        "LocationName": "Chicago",
+        "State": "IL",
+        "Region": "Midwest",
+        "WorkerType": "Contractor",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Remote"
+      },
+      "expected_attrition_score": 0.04989749798272785,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000019",
+      "employee_data": {
+        "DepartmentName": "Finance",
+        "FunctionGroup": "Corporate",
+        "JobTitle": "Financial Analyst",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Nashville",
+        "State": "TN",
+        "Region": "South",
+        "WorkerType": "Contractor",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.09799022798839443,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000020",
+      "employee_data": {
+        "DepartmentName": "Operations",
+        "FunctionGroup": "Business",
+        "JobTitle": "Operations Analyst",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Denver",
+        "State": "CO",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Temporary",
+        "FTE": 0.6,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.08032536840809819,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000021",
+      "employee_data": {
+        "DepartmentName": "Sales",
+        "FunctionGroup": "Business",
+        "JobTitle": "Account Executive",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Seattle",
+        "State": "WA",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.10990252511627922,
+      "expected_classification": 1,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000022",
+      "employee_data": {
+        "DepartmentName": "HR",
+        "FunctionGroup": "Corporate",
+        "JobTitle": "HR Generalist",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Nashville",
+        "State": "TN",
+        "Region": "South",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.09244618849734977,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000023",
+      "employee_data": {
+        "DepartmentName": "Product",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Product Analyst",
+        "JobLevel": 2,
+        "Exempt": true,
+        "LocationName": "Las Vegas",
+        "State": "NV",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Regular",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.09112094876274705,
+      "expected_classification": 0,
+      "threshold": 0.1
+    },
+    {
+      "employee_record_id": "TEST-000024",
+      "employee_data": {
+        "DepartmentName": "Engineering",
+        "FunctionGroup": "Technical",
+        "JobTitle": "Software Engineer I",
+        "JobLevel": 1,
+        "Exempt": true,
+        "LocationName": "Seattle",
+        "State": "WA",
+        "Region": "West",
+        "WorkerType": "Employee",
+        "EmploymentType": "Temporary",
+        "FTE": 1.0,
+        "RemoteStatus": "Onsite"
+      },
+      "expected_attrition_score": 0.10736932619433515,
+      "expected_classification": 1,
+      "threshold": 0.1
+    }
+  ]
+}

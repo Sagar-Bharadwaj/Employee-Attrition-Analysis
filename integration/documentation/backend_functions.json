@@ -1,0 +1,284 @@
+{
+  "functions": [
+    {
+      "name": "load_model",
+      "module": "backend.prediction",
+      "summary": "Loads trusted serialized model.",
+      "arguments": "artifact_dir: str | Path | None = None",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "ModelBundle; raises ArtifactError or ArtifactCompatibilityError.",
+      "possible_error_codes": [
+        "MISSING_ARTIFACT",
+        "INCOMPATIBLE_ARTIFACT"
+      ],
+      "example_file": null,
+      "parameter_names": [
+        "artifact_dir"
+      ]
+    },
+    {
+      "name": "predict_employee",
+      "module": "backend.prediction",
+      "summary": "Predict one anonymous record.",
+      "arguments": "employee_data: dict, bundle: ModelBundle | None = None",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope; data has attrition_score, classification, threshold, positive_class, record_scope and limitations.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "MISSING_ARTIFACT",
+        "INCOMPATIBLE_ARTIFACT",
+        "PREDICTION_FAILED"
+      ],
+      "example_file": "single_prediction.json",
+      "parameter_names": [
+        "employee_data",
+        "bundle"
+      ]
+    },
+    {
+      "name": "predict_multiple_employees",
+      "module": "backend.prediction",
+      "summary": "Predict records independently and preserve per-row errors.",
+      "arguments": "employee_records: list, bundle: ModelBundle | None = None",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope; data.records contains record_index plus a prediction response per row.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "MISSING_ARTIFACT",
+        "INCOMPATIBLE_ARTIFACT"
+      ],
+      "example_file": "batch_prediction.json",
+      "parameter_names": [
+        "employee_records",
+        "bundle"
+      ]
+    },
+    {
+      "name": "explain_employee",
+      "module": "backend.explainability",
+      "summary": "Approximate local Shapley explanation.",
+      "arguments": "employee_data: dict, bundle: ModelBundle | None = None, permutations_per_reference: int = 4, seed: int = 2718",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope; data.contributions contains feature, observed_value, model_contribution.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "MISSING_ARTIFACT",
+        "INCOMPATIBLE_ARTIFACT"
+      ],
+      "example_file": "employee_explanation.json",
+      "parameter_names": [
+        "employee_data",
+        "bundle",
+        "permutations_per_reference",
+        "seed"
+      ]
+    },
+    {
+      "name": "get_global_feature_importance",
+      "module": "backend.explainability",
+      "summary": "Read existing Stage 1 held-out permutation importance CSV.",
+      "arguments": "none",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope; data.features has Rank, Feature, Mean PR-AUC decrease and Repeat standard deviation.",
+      "possible_error_codes": [
+        "MISSING_ARTIFACT",
+        "INCOMPATIBLE_ARTIFACT"
+      ],
+      "example_file": null,
+      "parameter_names": []
+    },
+    {
+      "name": "generate_recommendations",
+      "module": "backend.recommendations",
+      "summary": "Ask Gemini for validated recommendation JSON when configured.",
+      "arguments": "employee_data: dict, bundle: ModelBundle | None = None",
+      "synchronous": true,
+      "requires_gemini_credentials": true,
+      "return_structure": "Standard response envelope; success data has recommendation, generation_source, genuine_gemini_output, model_name and record_scope.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "SERVICE_UNAVAILABLE",
+        "MISSING_ARTIFACT"
+      ],
+      "example_file": "hr_recommendation.json",
+      "parameter_names": [
+        "employee_data",
+        "bundle"
+      ]
+    },
+    {
+      "name": "create_retention_plan",
+      "module": "backend.interventions",
+      "summary": "Map recommendation categories to Proposed interventions.",
+      "arguments": "recommendation: dict",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope containing plan_id, proposed_interventions and human review fields.",
+      "possible_error_codes": [
+        "INVALID_INPUT"
+      ],
+      "example_file": "retention_intervention_plan.json",
+      "parameter_names": [
+        "recommendation"
+      ]
+    },
+    {
+      "name": "update_retention_plan",
+      "module": "backend.interventions",
+      "summary": "Transition a plan intervention through approval/progress statuses.",
+      "arguments": "plan_id: str, intervention_id: str, status: str, approved_by: str | None = None",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope containing updated intervention.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "NOT_FOUND"
+      ],
+      "example_file": "intervention_tracking_update.json",
+      "parameter_names": [
+        "plan_id",
+        "intervention_id",
+        "status",
+        "approved_by"
+      ]
+    },
+    {
+      "name": "record_retention_outcome",
+      "module": "backend.interventions",
+      "summary": "Record explicitly supplied outcome fields after work begins.",
+      "arguments": "plan_id: str, intervention_id: str, outcome: dict",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope containing updated intervention.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "NOT_FOUND"
+      ],
+      "example_file": null,
+      "parameter_names": [
+        "plan_id",
+        "intervention_id",
+        "outcome"
+      ]
+    },
+    {
+      "name": "get_retention_plan",
+      "module": "backend.interventions",
+      "summary": "Retrieve a plan held in current process memory.",
+      "arguments": "plan_id: str",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope containing the plan.",
+      "possible_error_codes": [
+        "NOT_FOUND"
+      ],
+      "example_file": null,
+      "parameter_names": [
+        "plan_id"
+      ]
+    },
+    {
+      "name": "get_retention_summary",
+      "module": "backend.interventions",
+      "summary": "Return per-plan status counts and descriptive rates.",
+      "arguments": "plan_id: str",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope containing status_counts, approval_rate, completion_rate and causal_effectiveness_claim=false.",
+      "possible_error_codes": [
+        "NOT_FOUND"
+      ],
+      "example_file": null,
+      "parameter_names": [
+        "plan_id"
+      ]
+    },
+    {
+      "name": "run_scenario",
+      "module": "backend.scenario_analysis",
+      "summary": "Run one hypothetical input change.",
+      "arguments": "employee_data: dict, changes: dict, bundle: ModelBundle | None = None",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope containing baseline/scenario assessments, score differences and disclaimer.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "MISSING_ARTIFACT",
+        "INCOMPATIBLE_ARTIFACT"
+      ],
+      "example_file": "what_if_scenario.json",
+      "parameter_names": [
+        "employee_data",
+        "changes",
+        "bundle"
+      ]
+    },
+    {
+      "name": "compare_scenarios",
+      "module": "backend.scenario_analysis",
+      "summary": "Run a list or mapping of scenarios; invalid scenarios remain individual errors.",
+      "arguments": "employee_data: dict, scenarios: Any, bundle: ModelBundle | None = None",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope containing scenarios array.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "MISSING_ARTIFACT",
+        "INCOMPATIBLE_ARTIFACT"
+      ],
+      "example_file": "scenario_comparison.json",
+      "parameter_names": [
+        "employee_data",
+        "scenarios",
+        "bundle"
+      ]
+    },
+    {
+      "name": "analyze_sensitivity",
+      "module": "backend.scenario_analysis",
+      "summary": "Vary one allowed feature over candidate values.",
+      "arguments": "employee_data: dict, feature: str, candidate_values: list, bundle: ModelBundle | None = None",
+      "synchronous": true,
+      "requires_gemini_credentials": false,
+      "return_structure": "Standard response envelope containing candidate_results and score_variation_range.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "MISSING_ARTIFACT",
+        "INCOMPATIBLE_ARTIFACT"
+      ],
+      "example_file": null,
+      "parameter_names": [
+        "employee_data",
+        "feature",
+        "candidate_values",
+        "bundle"
+      ]
+    },
+    {
+      "name": "analyze_employee",
+      "module": "backend",
+      "summary": "Unified ML assessment with optional explanation/recommendations.",
+      "arguments": "employee_data: dict, include_explanation: bool = True, include_recommendations: bool = False",
+      "synchronous": true,
+      "requires_gemini_credentials": true,
+      "return_structure": "Standard response envelope; model_assessment is authoritative.",
+      "possible_error_codes": [
+        "INVALID_INPUT",
+        "MISSING_ARTIFACT",
+        "INCOMPATIBLE_ARTIFACT",
+        "SERVICE_UNAVAILABLE"
+      ],
+      "example_file": null,
+      "parameter_names": [
+        "employee_data",
+        "include_explanation",
+        "include_recommendations"
+      ]
+    }
+  ]
+}

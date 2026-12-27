@@ -1,0 +1,125 @@
+{
+  "project_title": "Employee Attrition Analysis",
+  "library": [
+    {
+      "intervention_id": "INT-CAREER-01",
+      "category": "Career Development",
+      "intervention_name": "Voluntary career conversation",
+      "description": "Offer a discussion about professional interests and possible development paths.",
+      "objective": "Understand employee-stated goals and consider relevant development options.",
+      "suitable_context": "A validated recommendation explicitly identifies career development, progression or a role-level question.",
+      "suggested_follow_up_days": 30,
+      "success_indicators": [
+        "Conversation offered and participation choice recorded",
+        "Employee-stated next step recorded if volunteered"
+      ],
+      "required_approval": "HR reviewer and employee consent to participate",
+      "limitations": "A model contribution does not show dissatisfaction or intent to leave."
+    },
+    {
+      "intervention_id": "INT-LEARNING-01",
+      "category": "Learning and Skill Development",
+      "intervention_name": "Learning options discussion",
+      "description": "Offer a conversation about optional learning or skill-development resources.",
+      "objective": "Identify learning options aligned with employee-stated interests and role needs.",
+      "suitable_context": "A validated recommendation explicitly raises learning, training or skill development.",
+      "suggested_follow_up_days": 45,
+      "success_indicators": [
+        "Options reviewed",
+        "Voluntary learning goal or no-action choice recorded"
+      ],
+      "required_approval": "HR reviewer; budget approval if a paid resource is proposed",
+      "limitations": "Participation is optional; course completion alone is not evidence of retention impact."
+    },
+    {
+      "intervention_id": "INT-ROLE-01",
+      "category": "Role Clarity and Responsibility Alignment",
+      "intervention_name": "Role expectations check-in",
+      "description": "Offer a structured discussion to clarify responsibilities, priorities and decision boundaries.",
+      "objective": "Confirm shared understanding of role expectations and capture employee feedback.",
+      "suitable_context": "A validated recommendation explicitly asks to investigate responsibilities or role clarity.",
+      "suggested_follow_up_days": 21,
+      "success_indicators": [
+        "Discussion offered",
+        "Agreed clarification items documented with consent"
+      ],
+      "required_approval": "HR reviewer and relevant manager; employee participation voluntary",
+      "limitations": "Do not infer role conflict from a model score or job title alone."
+    },
+    {
+      "intervention_id": "INT-WORKLOAD-01",
+      "category": "Workload and Work-Life Balance",
+      "intervention_name": "Workload and wellbeing conversation",
+      "description": "Offer a confidential discussion about workload, priorities and available support.",
+      "objective": "Understand employee-reported workload context and consider feasible adjustments.",
+      "suitable_context": "A validated recommendation explicitly raises workload, scheduling or work-life balance.",
+      "suggested_follow_up_days": 14,
+      "success_indicators": [
+        "Employee choice to participate recorded",
+        "Any agreed workload review date tracked"
+      ],
+      "required_approval": "HR reviewer and responsible manager for operational changes",
+      "limitations": "Do not presume stress, health status or excessive workload."
+    },
+    {
+      "intervention_id": "INT-MANAGER-01",
+      "category": "Manager-Employee Communication",
+      "intervention_name": "Facilitated communication check-in",
+      "description": "Offer an employee-led check-in or neutral facilitation to discuss communication preferences.",
+      "objective": "Provide a safe opportunity to share communication needs and mutually agreed next steps.",
+      "suitable_context": "A validated recommendation explicitly raises communication or manager-support questions.",
+      "suggested_follow_up_days": 21,
+      "success_indicators": [
+        "Offer and participation choice recorded",
+        "Any mutually agreed follow-up documented"
+      ],
+      "required_approval": "HR reviewer; neutral facilitator if requested",
+      "limitations": "A model score does not establish a manager problem or relationship concern."
+    },
+    {
+      "intervention_id": "INT-RECOGNITION-01",
+      "category": "Recognition and Employee Engagement",
+      "intervention_name": "Recognition preferences conversation",
+      "description": "Ask whether the employee would like to discuss recognition preferences or engagement opportunities.",
+      "objective": "Understand employee-stated preferences and identify optional opportunities.",
+      "suitable_context": "A validated recommendation explicitly raises recognition or engagement.",
+      "suggested_follow_up_days": 30,
+      "success_indicators": [
+        "Preferences discussed if the employee opts in",
+        "Optional action documented"
+      ],
+      "required_approval": "HR reviewer and employee consent for participation",
+      "limitations": "Do not infer low engagement or lack of recognition from model contribution."
+    },
+    {
+      "intervention_id": "INT-COMP-01",
+      "category": "Compensation and Benefits Review",
+      "intervention_name": "Authorised compensation process review",
+      "description": "Where authorised and appropriate, review compensation or benefits through established HR processes.",
+      "objective": "Check process consistency and respond to employee-raised questions using approved policy.",
+      "suitable_context": "An authorised reviewer identifies a legitimate compensation-process question; not a model score alone.",
+      "suggested_follow_up_days": 30,
+      "success_indicators": [
+        "Authorised review completed",
+        "Policy-based response recorded"
+      ],
+      "required_approval": "Compensation/HR authority and applicable policy approval",
+      "limitations": "Never infer underpayment or promise a change from a model score."
+    },
+    {
+      "intervention_id": "INT-FLEX-01",
+      "category": "Workplace Flexibility and Support",
+      "intervention_name": "Flexibility and support options discussion",
+      "description": "Offer information about existing flexibility or workplace-support options.",
+      "objective": "Let the employee decide whether any available option is useful.",
+      "suitable_context": "A validated recommendation explicitly raises flexibility or support options.",
+      "suggested_follow_up_days": 30,
+      "success_indicators": [
+        "Options shared if requested",
+        "Employee choice and any agreed follow-up recorded"
+      ],
+      "required_approval": "HR reviewer; policy/manager approval for any formal arrangement",
+      "limitations": "Do not infer caregiving, disability, health or personal circumstances."
+    }
+  ]
+}

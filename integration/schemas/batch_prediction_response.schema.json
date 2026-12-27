@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "batch_prediction_response.schema.json",
+  "title": "BatchPredictionResponse",
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "error",
+    "metadata"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "record_index",
+              "success",
+              "data",
+              "error",
+              "metadata"
+            ],
+            "properties": {
+              "record_index": {
+                "type": "integer"
+              },
+              "success": {
+                "type": "boolean"
+              },
+              "data": {
+                "oneOf": [
+                  {
+                    "$ref": "prediction_response.schema.json#/properties/data"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "error": {
+                "oneOf": [
+                  {
+                    "$ref": "error_response.schema.json#/properties/error"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "metadata": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "successful_count": {
+          "type": "integer"
+        },
+        "failed_count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "records",
+        "successful_count",
+        "failed_count"
+      ]
+    },
+    "error": {
+      "oneOf": [
+        {
+          "$ref": "error_response.schema.json#/properties/error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

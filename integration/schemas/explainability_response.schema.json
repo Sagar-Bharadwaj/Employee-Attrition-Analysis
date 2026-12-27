@@ -1,0 +1,109 @@
+{
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "error",
+    "metadata"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "record_scope",
+        "predicted_attrition_score",
+        "base_positive_class_score",
+        "contributions",
+        "reconstruction_residual",
+        "method",
+        "paths_evaluated",
+        "interpretation",
+        "limitations"
+      ],
+      "properties": {
+        "record_scope": {
+          "type": "string"
+        },
+        "predicted_attrition_score": {
+          "type": "number"
+        },
+        "base_positive_class_score": {
+          "type": "number"
+        },
+        "contributions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "feature",
+              "observed_value",
+              "model_contribution"
+            ],
+            "properties": {
+              "feature": {
+                "type": "string"
+              },
+              "observed_value": {},
+              "model_contribution": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "reconstruction_residual": {
+          "type": "number"
+        },
+        "method": {
+          "type": "string"
+        },
+        "paths_evaluated": {
+          "type": "integer"
+        },
+        "interpretation": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "explainability_response.schema.json",
+  "title": "ExplainabilityResponse"
+}

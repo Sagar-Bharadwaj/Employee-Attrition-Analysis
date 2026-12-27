@@ -1,0 +1,234 @@
+{
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "error",
+    "metadata"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "recommendation",
+            "generation_source",
+            "genuine_gemini_output",
+            "model_name",
+            "record_scope"
+          ],
+          "properties": {
+            "recommendation": {
+              "type": "object",
+              "required": [
+                "employee_record_id",
+                "model_assessment",
+                "key_observations",
+                "areas_to_investigate",
+                "recommended_interventions",
+                "additional_information_needed",
+                "limitations",
+                "human_review_required"
+              ],
+              "properties": {
+                "employee_record_id": {
+                  "type": "string"
+                },
+                "model_assessment": {
+                  "type": "object",
+                  "required": [
+                    "attrition_score",
+                    "classification",
+                    "threshold",
+                    "interpretation"
+                  ],
+                  "properties": {
+                    "attrition_score": {
+                      "type": "number"
+                    },
+                    "classification": {
+                      "type": "integer",
+                      "enum": [
+                        0,
+                        1
+                      ]
+                    },
+                    "threshold": {
+                      "type": "number"
+                    },
+                    "interpretation": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "key_observations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "feature",
+                      "observed_value",
+                      "model_contribution",
+                      "interpretation"
+                    ],
+                    "properties": {
+                      "feature": {
+                        "type": "string"
+                      },
+                      "observed_value": {
+                        "type": "string"
+                      },
+                      "model_contribution": {
+                        "type": "number"
+                      },
+                      "interpretation": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "areas_to_investigate": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "area",
+                      "reason",
+                      "questions_for_hr"
+                    ],
+                    "properties": {
+                      "area": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "questions_for_hr": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "recommended_interventions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "category",
+                      "action",
+                      "objective",
+                      "suggested_follow_up_days",
+                      "priority",
+                      "rationale"
+                    ],
+                    "properties": {
+                      "category": {
+                        "type": "string"
+                      },
+                      "action": {
+                        "type": "string"
+                      },
+                      "objective": {
+                        "type": "string"
+                      },
+                      "suggested_follow_up_days": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "priority": {
+                        "enum": [
+                          "Low",
+                          "Medium",
+                          "High"
+                        ]
+                      },
+                      "rationale": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "additional_information_needed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "human_review_required": {
+                  "const": true
+                }
+              },
+              "additionalProperties": false
+            },
+            "generation_source": {
+              "type": "string"
+            },
+            "genuine_gemini_output": {
+              "type": "boolean"
+            },
+            "model_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "record_scope": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "code",
+            "message"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "hr_recommendation_response.schema.json",
+  "title": "HRRecommendationResponse"
+}

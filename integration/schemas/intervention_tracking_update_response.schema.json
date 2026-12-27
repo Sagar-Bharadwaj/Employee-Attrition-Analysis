@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "intervention_tracking_update_response.schema.json",
+  "title": "InterventionTrackingUpdateResponse",
+  "type": "object",
+  "required": [
+    "success",
+    "data",
+    "error",
+    "metadata"
+  ],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "data": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "intervention_id",
+            "status",
+            "approved_by",
+            "outcome"
+          ],
+          "properties": {
+            "intervention_id": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "Proposed",
+                "Pending Approval",
+                "Approved",
+                "In Progress",
+                "Completed",
+                "Declined",
+                "Cancelled"
+              ]
+            },
+            "approved_by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "outcome": {
+              "type": [
+                "object",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error": {
+      "oneOf": [
+        {
+          "$ref": "error_response.schema.json#/properties/error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "data": null,
+  "error": {
+    "code": "SERVICE_UNAVAILABLE",
+    "message": "GEMINI_API_KEY is not configured; no Gemini request was made."
+  },
+  "metadata": {
+    "service": "gemini",
+    "genuine_gemini_output": false
+  }
+}

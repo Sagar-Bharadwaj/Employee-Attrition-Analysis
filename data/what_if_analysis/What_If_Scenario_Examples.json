@@ -1,0 +1,241 @@
+{
+  "project_title": "Employee Attrition Analysis",
+  "file_scope": "Anonymous retrospective synthetic test record; every change is hypothetical. No actual outcome or sensitive attribute is included.",
+  "record_scope": "Retrospective held-out synthetic test record; current employment is not verified.",
+  "hypothetical_scenarios_only": true,
+  "causal_interpretation_permitted": false,
+  "causal_notice": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.",
+  "examples": [
+    {
+      "scenario_id": "SCEN-776090F1AEE7",
+      "employee_record_id": "TEST-000001",
+      "record_scope": "Retrospective held-out synthetic test record; current employment is not verified.",
+      "scenario_changes": {},
+      "baseline_assessment": {
+        "attrition_score": 0.14103689838925895,
+        "classification": 1,
+        "threshold": 0.1
+      },
+      "scenario_assessment": {
+        "attrition_score": 0.14103689838925895,
+        "classification": 1,
+        "threshold": 0.1
+      },
+      "score_difference": 0.0,
+      "absolute_score_difference": 0.0,
+      "score_difference_percentage_points": 0.0,
+      "classification_changed": false,
+      "hypothetical": true,
+      "causal_notice": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.",
+      "changed_features": [],
+      "unchanged_features": [
+        "DepartmentName",
+        "FunctionGroup",
+        "JobTitle",
+        "JobLevel",
+        "Exempt",
+        "LocationName",
+        "State",
+        "Region",
+        "WorkerType",
+        "EmploymentType",
+        "FTE",
+        "RemoteStatus"
+      ],
+      "scenario_valid": true,
+      "interpretation": "This is a change in the fitted model score under hypothetical inputs. It does not show that making a real-world change would cause attrition risk to decrease.",
+      "limitations": [
+        "The dataset is synthetic.",
+        "The model is trained on retrospective data.",
+        "Predictions are not verified forecasts for current employees.",
+        "Hypothetical feature changes are not causal interventions.",
+        "The model may learn spurious or weak relationships.",
+        "A lower model score does not prove an intervention would improve employee retention.",
+        "Scenario results must not be used alone for employment decisions."
+      ],
+      "scenario_name": "Baseline hypothetical reference"
+    },
+    {
+      "scenario_id": "SCEN-5D49085F763E",
+      "employee_record_id": "TEST-000001",
+      "record_scope": "Retrospective held-out synthetic test record; current employment is not verified.",
+      "scenario_changes": {
+        "DepartmentName": "Operations"
+      },
+      "baseline_assessment": {
+        "attrition_score": 0.14103689838925895,
+        "classification": 1,
+        "threshold": 0.1
+      },
+      "scenario_assessment": {
+        "attrition_score": 0.14103689838925895,
+        "classification": 1,
+        "threshold": 0.1
+      },
+      "score_difference": 0.0,
+      "absolute_score_difference": 0.0,
+      "score_difference_percentage_points": 0.0,
+      "classification_changed": false,
+      "hypothetical": true,
+      "causal_notice": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.",
+      "changed_features": [
+        {
+          "feature": "DepartmentName",
+          "original_value": "HR",
+          "scenario_value": "Operations"
+        }
+      ],
+      "unchanged_features": [
+        "FunctionGroup",
+        "JobTitle",
+        "JobLevel",
+        "Exempt",
+        "LocationName",
+        "State",
+        "Region",
+        "WorkerType",
+        "EmploymentType",
+        "FTE",
+        "RemoteStatus"
+      ],
+      "scenario_valid": true,
+      "interpretation": "This is a change in the fitted model score under hypothetical inputs. It does not show that making a real-world change would cause attrition risk to decrease.",
+      "limitations": [
+        "The dataset is synthetic.",
+        "The model is trained on retrospective data.",
+        "Predictions are not verified forecasts for current employees.",
+        "Hypothetical feature changes are not causal interventions.",
+        "The model may learn spurious or weak relationships.",
+        "A lower model score does not prove an intervention would improve employee retention.",
+        "Scenario results must not be used alone for employment decisions."
+      ],
+      "scenario_name": "Single feature: DepartmentName"
+    },
+    {
+      "scenario_id": "SCEN-6BFF4DDC581F",
+      "employee_record_id": "TEST-000001",
+      "record_scope": "Retrospective held-out synthetic test record; current employment is not verified.",
+      "scenario_changes": {
+        "FunctionGroup": "Business"
+      },
+      "baseline_assessment": {
+        "attrition_score": 0.14103689838925895,
+        "classification": 1,
+        "threshold": 0.1
+      },
+      "scenario_assessment": {
+        "attrition_score": 0.14103689838925895,
+        "classification": 1,
+        "threshold": 0.1
+      },
+      "score_difference": 0.0,
+      "absolute_score_difference": 0.0,
+      "score_difference_percentage_points": 0.0,
+      "classification_changed": false,
+      "hypothetical": true,
+      "causal_notice": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.",
+      "changed_features": [
+        {
+          "feature": "FunctionGroup",
+          "original_value": "Corporate",
+          "scenario_value": "Business"
+        }
+      ],
+      "unchanged_features": [
+        "DepartmentName",
+        "JobTitle",
+        "JobLevel",
+        "Exempt",
+        "LocationName",
+        "State",
+        "Region",
+        "WorkerType",
+        "EmploymentType",
+        "FTE",
+        "RemoteStatus"
+      ],
+      "scenario_valid": true,
+      "interpretation": "This is a change in the fitted model score under hypothetical inputs. It does not show that making a real-world change would cause attrition risk to decrease.",
+      "limitations": [
+        "The dataset is synthetic.",
+        "The model is trained on retrospective data.",
+        "Predictions are not verified forecasts for current employees.",
+        "Hypothetical feature changes are not causal interventions.",
+        "The model may learn spurious or weak relationships.",
+        "A lower model score does not prove an intervention would improve employee retention.",
+        "Scenario results must not be used alone for employment decisions."
+      ],
+      "scenario_name": "Single feature: FunctionGroup"
+    },
+    {
+      "scenario_id": "SCEN-E6AAE89ADD52",
+      "employee_record_id": "TEST-000001",
+      "record_scope": "Retrospective held-out synthetic test record; current employment is not verified.",
+      "scenario_changes": {
+        "DepartmentName": "Operations",
+        "FunctionGroup": "Business"
+      },
+      "baseline_assessment": {
+        "attrition_score": 0.14103689838925895,
+        "classification": 1,
+        "threshold": 0.1
+      },
+      "scenario_assessment": {
+        "attrition_score": 0.14103689838925895,
+        "classification": 1,
+        "threshold": 0.1
+      },
+      "score_difference": 0.0,
+      "absolute_score_difference": 0.0,
+      "score_difference_percentage_points": 0.0,
+      "classification_changed": false,
+      "hypothetical": true,
+      "causal_notice": "A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.",
+      "changed_features": [
+        {
+          "feature": "DepartmentName",
+          "original_value": "HR",
+          "scenario_value": "Operations"
+        },
+        {
+          "feature": "FunctionGroup",
+          "original_value": "Corporate",
+          "scenario_value": "Business"
+        }
+      ],
+      "unchanged_features": [
+        "JobTitle",
+        "JobLevel",
+        "Exempt",
+        "LocationName",
+        "State",
+        "Region",
+        "WorkerType",
+        "EmploymentType",
+        "FTE",
+        "RemoteStatus"
+      ],
+      "scenario_valid": true,
+      "interpretation": "This is a change in the fitted model score under hypothetical inputs. It does not show that making a real-world change would cause attrition risk to decrease.",
+      "limitations": [
+        "The dataset is synthetic.",
+        "The model is trained on retrospective data.",
+        "Predictions are not verified forecasts for current employees.",
+        "Hypothetical feature changes are not causal interventions.",
+        "The model may learn spurious or weak relationships.",
+        "A lower model score does not prove an intervention would improve employee retention.",
+        "Scenario results must not be used alone for employment decisions."
+      ],
+      "scenario_name": "Multiple permitted feature changes"
+    }
+  ],
+  "limitations": [
+    "The dataset is synthetic.",
+    "The model is trained on retrospective data.",
+    "Predictions are not verified forecasts for current employees.",
+    "Hypothetical feature changes are not causal interventions.",
+    "The model may learn spurious or weak relationships.",
+    "A lower model score does not prove an intervention would improve employee retention.",
+    "Scenario results must not be used alone for employment decisions."
+  ]
+}

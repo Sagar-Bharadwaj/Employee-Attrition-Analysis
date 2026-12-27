@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "intervention_outcome_input.schema.json",
+  "title": "InterventionOutcomeInput",
+  "type": "object",
+  "required": [
+    "plan_id",
+    "intervention_id",
+    "outcome"
+  ],
+  "properties": {
+    "plan_id": {
+      "type": "string"
+    },
+    "intervention_id": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "employee_participation": {
+          "enum": [
+            "Participated",
+            "Declined",
+            "Not recorded"
+          ]
+        },
+        "hr_observations": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outcome_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "employee_feedback": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "employee_feedback_rating": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 5
+        },
+        "observed_changes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "follow_up_completed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "actual_attrition_outcome": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "actual_outcome_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

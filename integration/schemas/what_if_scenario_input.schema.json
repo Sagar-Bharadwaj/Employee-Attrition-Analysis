@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "what_if_scenario_input.schema.json",
+  "title": "WhatIfScenarioInput",
+  "type": "object",
+  "required": [
+    "employee_data",
+    "changes"
+  ],
+  "properties": {
+    "employee_data": {
+      "$ref": "employee_prediction_input.schema.json"
+    },
+    "changes": {
+      "type": "object",
+      "properties": {
+        "DepartmentName": {
+          "type": "string",
+          "enum": [
+            "Operations",
+            "Engineering",
+            "Customer Support",
+            "HR",
+            "Marketing",
+            "Product",
+            "Sales",
+            "IT",
+            "Finance",
+            "Executive",
+            "Legal"
+          ]
+        },
+        "FunctionGroup": {
+          "type": "string",
+          "enum": [
+            "Business",
+            "Technical",
+            "Corporate"
+          ]
+        },
+        "JobTitle": {
+          "type": "string",
+          "enum": [
+            "Operations Analyst",
+            "Operations Manager",
+            "Software Engineer I",
+            "Customer Support Representative",
+            "Senior Software Engineer",
+            "HR Coordinator",
+            "Director of Customer Support",
+            "Marketing Specialist",
+            "Product Analyst",
+            "Sales Manager",
+            "Software Engineer II",
+            "Sales Development Representative",
+            "Product Manager",
+            "Customer Support Manager",
+            "Systems Administrator",
+            "Digital Marketing Manager",
+            "Financial Analyst",
+            "Director of Sales",
+            "Senior Financial Analyst",
+            "IT Manager",
+            "Account Executive",
+            "Marketing Director",
+            "Director of Product",
+            "Chief Executive Officer",
+            "IT Support Specialist",
+            "HR Generalist",
+            "Director of HR",
+            "Engineering Manager",
+            "Finance Manager",
+            "General Counsel",
+            "Senior Product Manager",
+            "Legal Analyst",
+            "Director of Engineering",
+            "Vice President",
+            "HR Business Partner",
+            "Director of Operations",
+            "Corporate Counsel",
+            "Director of Finance",
+            "Chief Operating Officer",
+            "HR Manager"
+          ]
+        },
+        "JobLevel": {
+          "type": "integer",
+          "minimum": 1.0,
+          "maximum": 10.0,
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10
+          ]
+        },
+        "Exempt": {
+          "type": "boolean"
+        },
+        "LocationName": {
+          "type": "string",
+          "enum": [
+            "Chicago",
+            "Remote-East",
+            "Seattle",
+            "Denver",
+            "Nashville",
+            "Austin",
+            "Phoenix",
+            "Miami",
+            "Las Vegas",
+            "Remote-Central",
+            "Atlanta",
+            "Remote-West"
+          ]
+        },
+        "State": {
+          "type": "string",
+          "enum": [
+            "IL",
+            "Remote",
+            "WA",
+            "CO",
+            "TN",
+            "TX",
+            "AZ",
+            "FL",
+            "NV",
+            "GA"
+          ]
+        },
+        "Region": {
+          "type": "string",
+          "enum": [
+            "Midwest",
+            "East",
+            "West",
+            "South",
+            "Central"
+          ]
+        },
+        "WorkerType": {
+          "type": "string",
+          "enum": [
+            "Employee",
+            "Contractor"
+          ]
+        },
+        "EmploymentType": {
+          "type": "string",
+          "enum": [
+            "Regular",
+            "Temporary"
+          ]
+        },
+        "FTE": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.0
+        },
+        "RemoteStatus": {
+          "type": "string",
+          "enum": [
+            "Hybrid",
+            "Remote",
+            "Onsite"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

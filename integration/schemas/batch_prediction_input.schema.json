@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "batch_prediction_input.schema.json",
+  "title": "BatchPredictionInput",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "$ref": "employee_prediction_input.schema.json"
+  }
+}
