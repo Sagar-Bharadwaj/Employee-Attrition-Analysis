@@ -1,8 +1,14 @@
-pandas
-numpy
+# Model artifact exported with Python 3.14.2; backend validates Python major and scikit-learn minor versions.
+# Keep the serialized model stack aligned with backend/artifacts/model_metadata.json.
+pandas==3.0.3
+numpy==2.3.5
 matplotlib
 seaborn
+joblib==1.6.0
+scikit-learn==1.9.1
+
+# Optional Gemini feature; the backend runs predictions without this SDK or credentials.
 google-genai>=3.9.0
-joblib>=1.6,<2.0
-scikit-learn>=1.9,<2.0
+
+# Integration JSON Schema validation.
 jsonschema>=4.23,<5
