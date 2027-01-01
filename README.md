@@ -321,7 +321,11 @@ python -m unittest discover -s dashboard/tests -v
 
 ## Contributors
 
-- **Sagar Bharadwaj** — Project repository owner and author (see Git commit history).
+- **Sagar Rangaswamy Bharadwaj** - 1WN25CS211
+- **Samanth Melmane** - 1WN25CS214
+- **Sanjana K Khavast** - 1WN25CS220
+- **Shreyas S P** - 1WN25CS242
+  
 - Dataset source: [Ayeohkayy/synthetic-hr-analytics-database](https://github.com/Ayeohkayy/synthetic-hr-analytics-database).
 
 *No license file is currently included in this repository.*
