@@ -71,19 +71,161 @@ class DashboardTests(unittest.TestCase):
     def test_totals_match_source(self):
         t = analytics.totals(analytics.workforce())
         self.assertEqual((t["total"], t["active"], t["terminated"]), (10000, 9087, 913))
+        self.assertFalse(t["suppressed"])
+        self.assertFalse(t["outcome_suppressed"])
 
     def test_small_groups_hidden_and_filters(self):
         chart = analytics.breakdown(analytics.workforce(), "JobLevel")
         self.assertTrue(all(r["count"] >= analytics.MIN_GROUP for r in chart["rows"]))
         self.assertEqual(analytics.totals(analytics.filtered({"DepartmentName": "Legal"}))["total"], 122)
 
+    def test_small_overall_and_outcome_subgroups_suppressed(self):
+        import pandas as pd
+
+        # Fewer than 10 total records
+        tiny = pd.DataFrame({"AttritionFlag": [0, 0, 1, 0, 0]})
+        t_tiny = analytics.totals(tiny)
+        self.assertTrue(t_tiny["suppressed"])
+        self.assertIsNone(t_tiny["total"])
+        self.assertIsNone(t_tiny["active"])
+        self.assertIsNone(t_tiny["terminated"])
+        self.assertIsNone(t_tiny["share"])
+        self.assertTrue(analytics.status_pie(tiny)["suppressed"])
+
+        # >= 10 total, but terminated < 10 -> suppress both active & terminated
+        small_term = pd.DataFrame({"AttritionFlag": [1, 1] + [0] * 18})
+        t_term = analytics.totals(small_term)
+        self.assertFalse(t_term["suppressed"])
+        self.assertTrue(t_term["outcome_suppressed"])
+        self.assertEqual(t_term["total"], 20)
+        self.assertIsNone(t_term["active"])
+        self.assertIsNone(t_term["terminated"])
+        self.assertIsNone(t_term["share"])
+        self.assertTrue(analytics.status_pie(small_term)["suppressed"])
+
+        # >= 10 total, but active < 10 -> suppress both active & terminated
+        small_act = pd.DataFrame({"AttritionFlag": [0, 0, 0] + [1] * 17})
+        t_act = analytics.totals(small_act)
+        self.assertFalse(t_act["suppressed"])
+        self.assertTrue(t_act["outcome_suppressed"])
+        self.assertEqual(t_act["total"], 20)
+        self.assertIsNone(t_act["active"])
+        self.assertIsNone(t_act["terminated"])
+        self.assertIsNone(t_act["share"])
+
+    def test_secondary_suppression_prevents_subtraction_leak(self):
+        import pandas as pd
+
+        # Group A has 2 terminated (primary suppressed), B and C are safe;
+        # secondary suppression must also suppress one more group so A cannot be recovered.
+        rows = (
+            [("A", 1)] * 2 + [("A", 0)] * 20
+            + [("B", 1)] * 12 + [("B", 0)] * 20
+            + [("C", 1)] * 25 + [("C", 0)] * 30
+        )
+        frame = pd.DataFrame(rows, columns=["DepartmentName", "AttritionFlag"])
+        chart = analytics.breakdown(frame, "DepartmentName")
+        unsuppressed = [r for r in chart["rows"] if not r["outcome_suppressed"]]
+        suppressed = [r for r in chart["rows"] if r["outcome_suppressed"]]
+        self.assertGreaterEqual(len(suppressed), 2)
+        for r in unsuppressed:
+            self.assertGreaterEqual(r["terminated"], analytics.MIN_GROUP)
+            self.assertGreaterEqual(r["active"], analytics.MIN_GROUP)
+        for r in suppressed:
+            self.assertIsNone(r["terminated"])
+            self.assertIsNone(r["active"])
+            self.assertIsNone(r["share"])
+
+        # Single small total group (<10) triggers secondary count suppression.
+        rows_count = (
+            [("Small", 0)] * 5
+            + [("Med", 0)] * 15 + [("Med", 1)] * 15
+            + [("Big", 0)] * 20 + [("Big", 1)] * 20
+        )
+        count_chart = analytics.breakdown(pd.DataFrame(rows_count, columns=["DepartmentName", "AttritionFlag"]),
+                                          "DepartmentName")
+        self.assertEqual(count_chart["hidden"], 2)
+        self.assertEqual([r["label"] for r in count_chart["rows"]], ["Big"])
+
+    def test_zero_terminated_residual_triggers_secondary_suppression(self):
+        import pandas as pd
+
+        # Exact reproduction:
+        # A: 20 active, 0 terminated; B: 20 active, 0 terminated; C: 20 active, 20 terminated
+        # Aggregate: 80 total, 60 active, 20 terminated
+        rows = (
+            [("A", 0)] * 20
+            + [("B", 0)] * 20
+            + [("C", 0)] * 20 + [("C", 1)] * 20
+        )
+        frame = pd.DataFrame(rows, columns=["DepartmentName", "AttritionFlag"])
+        t = analytics.totals(frame)
+        self.assertEqual((t["total"], t["active"], t["terminated"]), (80, 60, 20))
+        chart = analytics.breakdown(frame, "DepartmentName")
+        by_label = {r["label"]: r for r in chart["rows"]}
+        for label in ("A", "B", "C"):
+            self.assertTrue(by_label[label]["outcome_suppressed"], label)
+            self.assertIsNone(by_label[label]["active"], label)
+            self.assertIsNone(by_label[label]["terminated"], label)
+            self.assertIsNone(by_label[label]["share"], label)
+
+    def test_zero_active_residual_triggers_secondary_suppression(self):
+        import pandas as pd
+
+        # Equivalent zero active residual:
+        # A: 0 active, 20 terminated; B: 0 active, 20 terminated; C: 20 active, 20 terminated
+        # Aggregate: 80 total, 20 active, 60 terminated
+        rows = (
+            [("A", 1)] * 20
+            + [("B", 1)] * 20
+            + [("C", 0)] * 20 + [("C", 1)] * 20
+        )
+        frame = pd.DataFrame(rows, columns=["DepartmentName", "AttritionFlag"])
+        t = analytics.totals(frame)
+        self.assertEqual((t["total"], t["active"], t["terminated"]), (80, 20, 60))
+        chart = analytics.breakdown(frame, "DepartmentName")
+        by_label = {r["label"]: r for r in chart["rows"]}
+        for label in ("A", "B", "C"):
+            self.assertTrue(by_label[label]["outcome_suppressed"], label)
+            self.assertIsNone(by_label[label]["active"], label)
+            self.assertIsNone(by_label[label]["terminated"], label)
+            self.assertIsNone(by_label[label]["share"], label)
+
+    def test_workforce_dimensions_never_expose_counts_below_min_group(self):
+        frames = [
+            analytics.workforce(),
+            analytics.filtered({"DepartmentName": "Legal"}),
+            analytics.filtered({"DepartmentName": "HR", "RemoteStatus": "Remote"}),
+        ]
+        for frame in frames:
+            for col in analytics.DIMENSIONS:
+                chart = analytics.breakdown(frame, col)
+                for r in chart["rows"]:
+                    self.assertGreaterEqual(r["count"], analytics.MIN_GROUP)
+                    if r["outcome_suppressed"]:
+                        self.assertIsNone(r["active"])
+                        self.assertIsNone(r["terminated"])
+                        self.assertIsNone(r["share"])
+                    else:
+                        self.assertGreaterEqual(r["active"], analytics.MIN_GROUP)
+                        self.assertGreaterEqual(r["terminated"], analytics.MIN_GROUP)
+                for p in (analytics.composition_pie(frame, col), analytics.terminations_pie(frame, col)):
+                    for s in p["slices"]:
+                        self.assertGreaterEqual(s["count"], analytics.MIN_GROUP)
+
+    def test_filtered_workforce_page_hides_small_terminated_counts(self):
+        page = self.client.get("/workforce?DepartmentName=Legal&dimension=RemoteStatus").get_data(as_text=True)
+        self.assertIn("Suppressed", page)
+
     def test_pie_slices_add_up(self):
         frame = analytics.workforce()
         self.assertEqual(analytics.status_pie(frame)["total"], 10000)
         chart = analytics.terminations_pie(frame, "DepartmentName")
-        self.assertEqual(chart["total"], 913)
-        self.assertEqual(len(chart["slices"]), 6)
-        self.assertEqual(chart["slices"][-1]["label"], "Other")
+        # All visible slices must be >= MIN_GROUP; suppressed departments are excluded.
+        self.assertTrue(all(s["count"] >= analytics.MIN_GROUP for s in chart["slices"]))
+        self.assertEqual(sum(s["count"] for s in chart["slices"]), chart["total"])
+        self.assertLessEqual(chart["total"], 913)
+        self.assertLessEqual(len(chart["slices"]), 6)
 
     def test_only_safe_columns_loaded(self):
         from backend.config import REJECTED_FIELDS
