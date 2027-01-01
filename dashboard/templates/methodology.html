@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block title %}Methodology{% endblock %}
+{% block body %}
+<h1>Methodology and limitations</h1>
+<section class="card"><h2>Model</h2><p>Gradient Boosting classifier on 12 job, location and work-arrangement inputs, with a stored threshold of 0.10. The dashboard never retrains it.</p></section>
+<section class="card"><h2>Held-out test results ({{ "{:,}".format(c.n) }} records)</h2>
+<table><thead><tr><th></th><th>Predicted 0</th><th>Predicted 1</th></tr></thead><tbody><tr><th>Actual active</th><td>{{ c.tn }}</td><td>{{ c.fp }}</td></tr><tr><th>Actual terminated</th><td>{{ c.fn }}</td><td>{{ c.tp }}</td></tr></tbody></table>
+<p>Accuracy {{ "%.1f%%"|format(c.accuracy*100) }} · Precision {{ "%.1f%%"|format(c.precision*100) }} · Recall {{ "%.1f%%"|format(c.recall*100) }}</p>
+<p class="sub">Precision is the share of flagged records that were terminated; recall is the share of terminated records that were flagged. Most flags are false positives.</p></section>
+<div class="grid">{% for p in pies %}{{ m.pie(p) }}{% endfor %}</div>
+<section class="card"><h2>Limitations</h2><ul>
+<li>The dataset is synthetic and cross-sectional; some attributes may have been recorded after the outcome.</li>
+<li>Scores are retrospective and uncalibrated, not forecasts about current employees.</li>
+<li>Explanations, importance and scenarios describe the model, not causes.</li>
+<li>Interventions are not proven retention strategies, and no output should decide employment matters.</li></ul></section>
+{% endblock %}

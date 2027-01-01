@@ -23,7 +23,7 @@ Use the Python interpreter and packages listed in the root `requirements.txt`. T
 python -m pip install -r requirements.txt
 ```
 
-The checked-in project artifact is under `backend/artifacts/`. To regenerate it from the notebook's selected fitted model, execute the full notebook `notebook/Employee_Attrition_Analysis_Modelling_Improved.ipynb`. Its final Section 23 exports the estimator already fitted in Section 17; normal backend requests never fit or tune a model. The artifact contains the fitted preprocessing/model pipeline, selected raw features, validation-selected threshold, positive class, constraints and 16-row training-only explanation background. The accompanying JSON contains the SHA-256 checksum and compatibility metadata. The parity fixture contains 24 anonymous held-out synthetic examples without outcomes.
+The checked-in project artifact is under `backend/artifacts/`. To regenerate it from the notebook's selected fitted model, execute the full notebook `notebook/Employee_Attrition_Analysis.ipynb`. Its final export cell saves the fitted estimator; normal backend requests never fit or tune a model. The artifact contains the fitted preprocessing/model pipeline, selected raw features, validation-selected threshold, positive class, constraints and 16-row training-only explanation background. The accompanying JSON contains the SHA-256 checksum and compatibility metadata. The parity fixture contains 24 anonymous held-out synthetic examples without outcomes.
 
 `joblib` uses pickle-based serialization. Load only the trusted artifact from this project. A missing or incompatible artifact is reported by API functions as `MISSING_ARTIFACT` or `INCOMPATIBLE_ARTIFACT`; direct `load_model()` calls raise a descriptive `ArtifactError` subtype.
 

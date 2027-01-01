@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block title %}AI recommendations{% endblock %}
+{% block body %}
+<h1>AI-powered HR recommendations</h1>
+<p>Optional Gemini suggestions, separate from the model score. They require review by qualified HR staff.</p>
+{% if not record %}<p class="card">First <a href="{{ url_for('assessment') }}">assess a record</a>.</p>
+{% else %}
+<form method="post" class="card row"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <span>For the last assessed record: {{ record.JobTitle }}, {{ record.LocationName }}.</span>
+  <label class="inline"><input type="checkbox" name="save_plan" value="1"> Also create a retention plan</label>
+  <button>Generate recommendations</button></form>
+{% endif %}
+{% if result %}{% if not result.success %}{{ m.error(result) }}<p>The model assessment and explanation still work without this service.</p>{% else %}
+{% set rec = result.data.recommendation %}
+<p class="notice">{% if result.data.genuine_gemini_output %}Gemini output ({{ result.data.model_name }}).{% else %}Not verified as Gemini output.{% endif %} Human review required: {{ "yes" if rec.human_review_required else "no" }}.</p>
+{% if saved_plan_id %}<p class="card" role="status">Retention plan <strong>{{ saved_plan_id }}</strong> saved. <a href="{{ url_for('plans') }}">View retention plans</a>.</p>{% endif %}
+{% if plan_error %}{{ m.error(plan_error) }}{% endif %}
+{% if rec.key_observations %}<section class="card"><h2>Key observations</h2><ul>{% for o in rec.key_observations %}<li><strong>{{ o.feature }}</strong> ({{ o.observed_value }}, {{ "%+.4f"|format(o.model_contribution) }}): {{ o.interpretation }}</li>{% endfor %}</ul></section>{% endif %}
+<section class="card"><h2>Suggested actions</h2>{% for i in rec.recommended_interventions %}<h3>{{ i.category }} · {{ i.priority }} priority</h3><p>{{ i.action }}</p><p class="sub">{{ i.rationale }}</p>{% endfor %}</section>
+<section class="card"><h2>Areas to investigate</h2>{% for a in rec.areas_to_investigate %}<h3>{{ a.area }}</h3><p>{{ a.reason }}</p><ul>{% for q in a.questions_for_hr %}<li>{{ q }}</li>{% endfor %}</ul>{% endfor %}</section>
+{% if rec.additional_information_needed %}<section class="card"><h2>Additional information needed</h2><ul>{% for info in rec.additional_information_needed %}<li>{{ info }}</li>{% endfor %}</ul></section>{% endif %}
+<section class="card"><h2>Limitations</h2><ul>{% for x in rec.limitations %}<li>{{ x }}</li>{% endfor %}</ul></section>
+{% endif %}{% endif %}
+{% endblock %}

@@ -6,6 +6,7 @@ matplotlib
 seaborn
 joblib==1.6.0
 scikit-learn==1.9.1
+pyarrow==24.0.0
 
 # Optional Gemini feature; the backend runs predictions without this SDK or credentials.
 google-genai>=3.9.0

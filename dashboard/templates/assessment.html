@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block title %}Assessment{% endblock %}
+{% block body %}
+<h1>Employee assessment</h1>
+<p>Choose the six values below. The other six model inputs follow from job title and location as observed in the dataset. No names or IDs are used.</p>
+<form method="post" class="card fields" data-links='{{ links|tojson }}'>
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% for name, values in options.items() %}<label>{{ name }}<select name="{{ name }}" required><option value="">Select…</option>{% for v in values %}<option {% if record.get(name)|string == v|string %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>{% endfor %}
+  {% for name in ["DepartmentName", "FunctionGroup", "JobLevel", "Exempt", "State", "Region"] %}<label>{{ name }}<output data-derived="{{ name }}">{{ record.get(name, "–") }}</output></label>{% endfor %}
+  <button>Assess record</button>
+</form>
+{% if prediction %}
+  {% if not prediction.success %}{{ m.error(prediction) }}{% else %}
+  {% set p = prediction.data %}
+  <div class="kpis">
+    <div class="kpi"><span>Model score (class 1)</span><b>{{ "%.4f"|format(p.attrition_score) }}</b></div>
+    <div class="kpi"><span>Stored threshold</span><b>{{ "%.2f"|format(p.threshold) }}</b></div>
+    <div class="kpi"><span>Classification</span><b>{{ p.classification }} · {{ "at or above" if p.classification else "below" }}</b></div>
+  </div>
+  <p class="sub">The score is not a probability that a person will leave. {{ p.record_scope }}</p>
+  {% if explanation and explanation.success %}
+  <section class="card">
+    <h2>What contributed to this score</h2>
+    <p class="legend"><span class="key pos"></span>raises score <span class="key neg"></span>lowers score</p>
+    {% set rows = [] %}{% for c in explanation.data.contributions|sort(attribute='model_contribution') %}{% set _ = rows.append({"label": c.feature, "value": c.model_contribution, "tip": c.feature ~ " = " ~ c.observed_value ~ ": " ~ "%+.4f"|format(c.model_contribution)}) %}{% endfor %}
+    {{ m.diverging(rows|reverse|list) }}
+    <p class="sub">Approximate interventional Shapley values against a training-only background, in score units. They describe the model, not why anyone leaves, and are not causal.</p>
+    <details><summary>Table view</summary><table><thead><tr><th>Feature</th><th>Observed value</th><th>Contribution</th></tr></thead><tbody>{% for c in explanation.data.contributions %}<tr><td>{{ c.feature }}</td><td>{{ c.observed_value }}</td><td>{{ "%+.4f"|format(c.model_contribution) }}</td></tr>{% endfor %}</tbody></table></details>
+  </section>
+  <p><a href="{{ url_for('whatif') }}">Try what-if scenarios</a> · <a href="{{ url_for('recommendations') }}">AI recommendations</a></p>
+  {% elif explanation %}{{ m.error(explanation) }}{% endif %}
+  {% endif %}
+{% endif %}
+{% endblock %}

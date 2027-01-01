@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block title %}Feature importance{% endblock %}
+{% block body %}
+<h1>Global feature importance</h1>
+{% if not result.success %}{{ m.error(result) }}{% else %}
+<section class="card">
+  <h2>Mean decrease in PR-AUC when a feature is shuffled</h2>
+  <p class="legend"><span class="key pos"></span>model relies on it <span class="key neg"></span>shuffling did not hurt</p>
+  {% set rows = [] %}{% for f in result.data.features %}{% set _ = rows.append({"label": f.Feature, "value": f["Mean PR-AUC decrease"], "tip": "Rank " ~ f.Rank ~ ": " ~ f.Feature ~ ", repeat SD " ~ "%.4f"|format(f["Repeat standard deviation"])}) %}{% endfor %}
+  {{ m.diverging(rows) }}
+</section>
+<p class="sub">Held-out permutation importance: predictive reliance, not root causes of turnover. Values near or below zero mean no measurable reliance.</p>
+<div class="scroll"><table><thead><tr><th>Rank</th><th>Feature</th><th>Mean PR-AUC decrease</th><th>Repeat SD</th></tr></thead><tbody>{% for f in result.data.features %}<tr><td>{{ f.Rank }}</td><td>{{ f.Feature }}</td><td>{{ "%.4f"|format(f["Mean PR-AUC decrease"]) }}</td><td>{{ "%.4f"|format(f["Repeat standard deviation"]) }}</td></tr>{% endfor %}</tbody></table></div>
+{% endif %}
+{% endblock %}

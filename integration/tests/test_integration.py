@@ -129,10 +129,13 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(scenario["data"]["hypothetical"])
         self.assertIn("not evidence", scenario["data"]["causal_notice"])
 
-    def test_no_dashboard_or_api_routes_added(self):
-        self.assertFalse((ROOT / "frontend").exists())
-        self.assertFalse((ROOT / "dashboard").exists())
+    def test_no_backend_http_endpoints_added(self):
         self.assertFalse((ROOT / "backend/api.py").exists())
+        self.assertFalse((ROOT / "backend/app.py").exists())
+        for path in (ROOT / "backend").glob("*.py"):
+            source = path.read_text(encoding="utf-8")
+            self.assertNotIn("from flask import", source, path.name)
+            self.assertNotIn("from fastapi import", source, path.name)
 
 
 if __name__ == "__main__":
