@@ -2,6 +2,8 @@
 
 This package exposes the existing fitted model and Stage 1–4 analysis functions to another Python application. The notebook remains the primary analytical record. This package does not provide HTTP endpoints, a dashboard or a new model.
 
+For project overview, model evaluation results, and full dashboard setup instructions, see the [root README](../README.md).
+
 ## Architecture
 
 | Module | Responsibility |

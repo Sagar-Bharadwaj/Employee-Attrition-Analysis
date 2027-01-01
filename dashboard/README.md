@@ -1,47 +1,58 @@
-# Attrition dashboard
+# Attrition Dashboard
 
-A local Flask web application over the existing `backend/` package. Charts are drawn with HTML, CSS, and inline SVG, so no internet connection or CDN is required.
+A local, server-rendered Flask web application over the existing `backend/` Python package. Charts are drawn with HTML, CSS, and inline SVG, requiring no internet connection or external CDN.
 
-## Run locally
+For project overview, model evaluation metrics, and limitations, see the [root README](../README.md).
 
-From the project root (Python 3.14.2 recommended to match `backend/artifacts/model_metadata.json`):
+## Run Locally (Windows PowerShell)
 
-```bash
+From the project root (Python **3.14.2** recommended to match `backend/artifacts/model_metadata.json`):
+
+```powershell
 python -m venv .venv
-.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r dashboard/requirements.txt
 python dashboard/app.py
 ```
 
 Open `http://127.0.0.1:5000`.
 
-`dashboard/requirements.txt` includes the root `requirements.txt` (which pins the model stack plus `pyarrow==24.0.0`) and `flask>=3.0,<4`.
+## Visible Navigation Pages
 
-## Optional environment variables
+| Page | Route | Summary |
+| --- | --- | --- |
+| Overview | `/` | Aggregate KPIs, summary pie charts, group breakdowns, and adaptive-bin score histogram (`>= 10` records per bin) |
+| Workforce | `/workforce` | Filtered workforce breakdowns with primary and complementary small-group suppression (`< 10` records) |
+| Assessment | `/assessment` | Anonymous 12-feature input form, score vs. `0.10` threshold, and local Shapley explanation |
+| Feature Importance | `/importance` | Held-out global permutation importance chart and table |
+| What-if Analysis | `/whatif` | Hypothetical scenario comparison and one-feature sensitivity analysis |
+| Methodology | `/methodology` | Model summary, test-set confusion matrix, metrics, and limitations |
 
-- `GEMINI_API_KEY` and `GEMINI_MODEL` — optional; enable AI recommendations. Core ML prediction, explanations, and what-if analysis work without them.
+## Retained (Hidden) Routes
+
+The following routes remain implemented and intact for backend completeness, but are **intentionally hidden from the main navigation** (and from the Assessment follow-up links):
+
+- **AI Recommendations** (`/recommendations`) — optional Gemini integration (requires `google-genai` and `GEMINI_API_KEY`; plans are created only when the user checks the save-plan box).
+- **Retention Plans** (`/plans`) — process-local approval and descriptive outcome tracking.
+
+No routes, templates, Gemini integration, retention-plan logic, dependencies, or session handling have been removed.
+
+## Environment Variables
+
+- `PORT` — local HTTP port (default `5000`).
 - `DASHBOARD_SECRET_KEY` — fixed secret key for session cookies (defaults to an ephemeral random key on startup).
-- `DASHBOARD_COOKIE_SECURE` — set to `true` when serving over HTTPS (defaults to `false` for local HTTP).
-- `DASHBOARD_COOKIE_SAMESITE` — cookie `SameSite` policy (defaults to `Lax`).
-- `PORT` — server port (defaults to `5000`).
+- `DASHBOARD_COOKIE_SECURE` — set to `true` when serving over HTTPS (default `false` for local HTTP).
+- `DASHBOARD_COOKIE_SAMESITE` — cookie `SameSite` policy (default `Lax`).
+- `GEMINI_API_KEY` and `GEMINI_MODEL` — optional; used only by the retained `/recommendations` route.
 
-## Pages
+## Tests
 
-1. `/` — Overview
-2. `/workforce` — Workforce analytics (groups with fewer than 10 records are hidden)
-3. `/assessment` — Employee assessment & local Shapley explanation
-4. `/importance` — Global feature importance
-5. `/recommendations` — Optional AI recommendations (plans are saved **only** when the checkbox is checked)
-6. `/plans` — Retention plan approval and descriptive outcome tracking
-7. `/whatif` — Hypothetical scenario comparison and one-feature sensitivity
-8. `/methodology` — Model evaluation and limitations
+From the project root:
 
-## Test
-
-```bash
+```powershell
 python -m unittest discover -s dashboard/tests -v
 ```
 
-## Before any non-local deployment
+## Local-Demo Scope
 
-This is a **local demo only**. Employee assessment state and retention plans are stored in **process-local memory** (lost on restart, not shared across workers). Only an opaque session ID and CSRF token are stored in the client cookie. Before deployment, add authentication/authorization, a production WSGI server, HTTPS, durable storage for sessions and retention plans, and a fixed `DASHBOARD_SECRET_KEY`.
+Employee assessment state and retention plans are stored in **process-local memory** (lost on restart and not shared across workers). Only an opaque session ID and CSRF token are placed in the client cookie. Authentication, a production WSGI server, HTTPS, durable storage, and a fixed `DASHBOARD_SECRET_KEY` are required before any non-local deployment.
