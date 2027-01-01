@@ -16,8 +16,8 @@ main{max-width:1150px;margin:auto;padding:20px}h1{font-size:26px;margin:8px 0}h2
 .diverging .track{background:linear-gradient(var(--muted),var(--muted)) 50% 0/1px 100% no-repeat}
 .diverging .bar{position:absolute}.bar.pos{left:50%;background:var(--pos)}.bar.neg{right:50%;background:var(--neg);border-radius:4px 0 0 4px}
 .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 12px}.key.pos{background:var(--pos)}.key.neg{background:var(--neg)}
-.hist{height:200px;display:flex;align-items:flex-end;gap:2px;position:relative;border-bottom:1px solid var(--line);margin-top:18px}
-.col{flex:1;height:100%;display:flex;align-items:flex-end}.col span{width:100%;background:var(--blue);border-radius:3px 3px 0 0}
+.hist{height:200px;display:flex;align-items:flex-end;gap:0;position:relative;border-bottom:1px solid var(--line);margin-top:18px}
+.col{flex:1;height:100%;display:flex;align-items:flex-end;box-sizing:border-box;border-inline:1px solid var(--surface)}.col span{width:100%;background:var(--blue);border-radius:3px 3px 0 0}
 .threshold{position:absolute;top:-16px;bottom:0;border-left:2px dashed var(--ink)}.threshold em{font-size:12px;padding-left:4px}
 .axis{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}

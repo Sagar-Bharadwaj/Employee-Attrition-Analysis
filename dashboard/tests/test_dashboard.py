@@ -217,6 +217,63 @@ class DashboardTests(unittest.TestCase):
         page = self.client.get("/workforce?DepartmentName=Legal&dimension=RemoteStatus").get_data(as_text=True)
         self.assertIn("Suppressed", page)
 
+    def test_score_histogram_merges_small_bins_and_preserves_contract(self):
+        h = analytics.score_histogram()
+        self.assertEqual(h["total"], 2000)
+        self.assertEqual(sum(r["count"] for r in h["rows"]), h["total"])
+        self.assertTrue(h["rows"])
+        self.assertTrue(all(r["count"] >= analytics.MIN_GROUP for r in h["rows"]))
+        # Complete score range preserved and bins contiguous.
+        self.assertAlmostEqual(h["rows"][0]["from"], h["low"])
+        self.assertAlmostEqual(h["rows"][-1]["to"], h["high"])
+        for a, b in zip(h["rows"], h["rows"][1:]):
+            self.assertAlmostEqual(a["to"], b["from"])
+        # Threshold marker remains positioned at 0.10 on [0.03, 0.16].
+        self.assertAlmostEqual(h["threshold"], 0.10)
+        self.assertAlmostEqual(h["threshold_pct"], (0.10 - 0.03) / (0.16 - 0.03) * 100)
+        self.assertEqual(h["max"], max(r["count"] for r in h["rows"]))
+
+    def test_score_histogram_includes_boundary_scores(self):
+        import pandas as pd
+
+        scores = [0.03] * 10 + [0.16] * 10
+        frame = pd.DataFrame({
+            "PredictedAttritionProbability": scores,
+            "PredictedClass": [0] * 10 + [1] * 10,
+            "ClassificationThreshold": [0.10] * 20,
+            "ActualAttritionFlag": [0] * 20,
+        })
+        h = analytics.score_histogram(frame=frame)
+        self.assertEqual(h["total"], 20)
+        self.assertEqual(sum(r["count"] for r in h["rows"]), 20)
+        self.assertTrue(all(r["count"] >= analytics.MIN_GROUP for r in h["rows"]))
+        self.assertAlmostEqual(h["rows"][0]["from"], 0.03)
+        self.assertAlmostEqual(h["rows"][-1]["to"], 0.16)
+
+    def test_score_histogram_small_and_empty_inputs_safe(self):
+        import pandas as pd
+
+        empty = pd.DataFrame(columns=[
+            "PredictedAttritionProbability", "PredictedClass",
+            "ClassificationThreshold", "ActualAttritionFlag",
+        ])
+        h_empty = analytics.score_histogram(frame=empty)
+        self.assertEqual(h_empty["rows"], [])
+        self.assertEqual(h_empty["total"], 0)
+        self.assertEqual(h_empty["max"], 0)
+        self.assertAlmostEqual(h_empty["threshold"], 0.10)
+
+        tiny = pd.DataFrame({
+            "PredictedAttritionProbability": [0.05, 0.06, 0.11, 0.12, 0.13],
+            "PredictedClass": [0, 0, 1, 1, 1],
+            "ClassificationThreshold": [0.10] * 5,
+            "ActualAttritionFlag": [0] * 5,
+        })
+        h_tiny = analytics.score_histogram(frame=tiny)
+        self.assertEqual(h_tiny["rows"], [])
+        self.assertEqual(h_tiny["total"], 5)
+        self.assertEqual(h_tiny["max"], 0)
+
     def test_pie_slices_add_up(self):
         frame = analytics.workforce()
         self.assertEqual(analytics.status_pie(frame)["total"], 10000)

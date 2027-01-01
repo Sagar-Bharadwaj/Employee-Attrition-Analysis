@@ -180,17 +180,47 @@ def test_predictions() -> pd.DataFrame:
                                 "ClassificationThreshold", "ActualAttritionFlag"])
 
 
-def score_histogram(bins: int = 24) -> dict:
-    frame = test_predictions()
-    scores = frame["PredictedAttritionProbability"]
-    threshold = float(frame["ClassificationThreshold"].iloc[0])
+def _merge_small_bins(rows: list[dict], min_count: int = MIN_GROUP) -> list[dict]:
+    """Merge adjacent histogram bins until every displayed bin has at least min_count records."""
+    merged = [dict(r) for r in rows]
+    while len(merged) > 1 and any(r["count"] < min_count for r in merged):
+        idx = min((i for i, r in enumerate(merged) if r["count"] < min_count),
+                  key=lambda i: merged[i]["count"])
+        if idx == 0:
+            neighbor = 1
+        elif idx == len(merged) - 1:
+            neighbor = idx - 1
+        else:
+            neighbor = idx - 1 if merged[idx - 1]["count"] <= merged[idx + 1]["count"] else idx + 1
+        lo, hi = (idx, neighbor) if idx < neighbor else (neighbor, idx)
+        combined = {
+            "from": merged[lo]["from"],
+            "to": merged[hi]["to"],
+            "count": merged[lo]["count"] + merged[hi]["count"],
+        }
+        merged[lo:hi + 1] = [combined]
+    if merged and merged[0]["count"] < min_count:
+        return []
+    return merged
+
+
+def score_histogram(bins: int = 24, frame: pd.DataFrame | None = None) -> dict:
+    data = test_predictions() if frame is None else frame
     low, high = 0.03, 0.16
+    if data.empty:
+        threshold = 0.1
+        return {"rows": [], "max": 0, "total": 0, "flagged": 0, "threshold": threshold,
+                "threshold_pct": (threshold - low) / (high - low) * 100, "low": low, "high": high}
+    scores = data["PredictedAttritionProbability"]
+    threshold = float(data["ClassificationThreshold"].iloc[0])
     width = (high - low) / bins
     index = ((scores - low) // width).clip(0, bins - 1).astype(int)
     counts = index.value_counts().reindex(range(bins), fill_value=0)
-    rows = [{"from": low + i * width, "to": low + (i + 1) * width, "count": int(counts[i])} for i in range(bins)]
-    return {"rows": rows, "max": max(r["count"] for r in rows), "total": len(frame),
-            "flagged": int(frame["PredictedClass"].sum()), "threshold": threshold,
+    raw_rows = [{"from": low + i * width, "to": low + (i + 1) * width, "count": int(counts[i])}
+                for i in range(bins)]
+    rows = _merge_small_bins(raw_rows, MIN_GROUP)
+    return {"rows": rows, "max": max((r["count"] for r in rows), default=0), "total": len(data),
+            "flagged": int(data["PredictedClass"].sum()), "threshold": threshold,
             "threshold_pct": (threshold - low) / (high - low) * 100, "low": low, "high": high}
 
 

@@ -11,7 +11,7 @@
   <h2>Model scores, held-out test records</h2>
   <p class="sub">{{ "{:,}".format(histogram.flagged) }} of {{ "{:,}".format(histogram.total) }} are at or above the {{ "%.2f"|format(histogram.threshold) }} threshold.</p>
   <div class="hist" role="img" aria-label="Histogram of model scores with the classification threshold marked">
-    {% for r in histogram.rows %}<span class="col" tabindex="0" data-tip="Score {{ '%.3f'|format(r['from']) }}–{{ '%.3f'|format(r.to) }}: {{ r.count }} records"><span style="height: {{ (r.count / histogram.max * 100)|round(2) }}%"></span></span>{% endfor %}
+    {% if histogram.rows %}{% for r in histogram.rows %}<span class="col" tabindex="0" style="flex: {{ ((r.to - r['from']) / (histogram.high - histogram.low))|round(6) }}" data-tip="Score {{ '%.3f'|format(r['from']) }}–{{ '%.3f'|format(r.to) }}: {{ r.count }} records"><span style="height: {{ (r.count / histogram.max * 100)|round(2) }}%"></span></span>{% endfor %}{% else %}<p class="sub">No histogram bins meet the minimum count threshold (10).</p>{% endif %}
     <i class="threshold" style="left: {{ histogram.threshold_pct|round(2) }}%"><em>threshold</em></i>
   </div>
   <div class="axis"><span>{{ "%.2f"|format(histogram.low) }}</span><span>model score</span><span>{{ "%.2f"|format(histogram.high) }}</span></div>
