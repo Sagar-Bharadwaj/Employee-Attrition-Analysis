@@ -1,0 +1,64 @@
+{% macro kpis(t) %}
+<div class="kpis">
+  <div class="kpi"><span>Records</span><b>{{ "{:,}".format(t.total) }}</b></div>
+  <div class="kpi"><span>Active</span><b>{{ "{:,}".format(t.active) }}</b></div>
+  <div class="kpi"><span>Terminated</span><b>{{ "{:,}".format(t.terminated) }}</b></div>
+  <div class="kpi"><span>Terminated share</span><b>{{ "%.2f%%"|format(t.share*100) if t.share is not none else "–" }}</b></div>
+</div>
+{% endmacro %}
+
+{% macro bars(chart, key, heading) %}
+<section class="card">
+  <h2>{{ heading }}</h2>
+  <ul class="bars">
+  {% for r in chart.rows %}
+    {% set value = r[key] %}
+    {% set text = "{:,}".format(r.count) if key == "count" else "%.1f%%"|format(r.share*100) %}
+    <li tabindex="0" data-tip="{{ r.label }}: {{ r.terminated }} terminated of {{ r.count }} records ({{ '%.1f'|format(r.share*100) }}%)">
+      <span class="label">{{ r.label }}</span>
+      <span class="track"><span class="bar" style="width: {{ (value / chart['max_' + key] * 100)|round(2) }}%"></span></span>
+      <span class="value">{{ text }}</span>
+    </li>
+  {% else %}<li class="empty">No group has enough records to show.</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endmacro %}
+
+{% macro pie(chart) %}
+<section class="card">
+  <h2>{{ chart.title }}</h2>
+  {% if chart.slices %}
+  <div class="pie">
+    <svg viewBox="0 0 100 100" role="img" aria-label="Pie chart: {{ chart.title }}">
+    {% for s in chart.slices %}{% set tip = s.label ~ ": " ~ "{:,}".format(s.count) ~ " (" ~ "%.1f"|format(s.share*100) ~ "%)" %}
+      {% if chart.slices|length == 1 %}<circle cx="50" cy="50" r="48" class="s{{ s.slot }}" tabindex="0" data-tip="{{ tip }}"/>{% else %}<path d="{{ s.path }}" class="s{{ s.slot }}" tabindex="0" data-tip="{{ tip }}"/>{% endif %}
+    {% endfor %}
+    </svg>
+    <ul>{% for s in chart.slices %}<li><span class="swatch s{{ s.slot }}"></span>{{ s.label }}<b>{{ "{:,}".format(s.count) }} · {{ "%.1f%%"|format(s.share*100) }}</b></li>{% endfor %}</ul>
+  </div>
+  {% else %}<p>No records to show.</p>{% endif %}
+</section>
+{% endmacro %}
+
+{% macro table(chart) %}
+<details><summary>Table view</summary>
+<div class="scroll"><table><thead><tr><th>{{ chart.title }}</th><th>Records</th><th>Active</th><th>Terminated</th><th>Share</th></tr></thead>
+<tbody>{% for r in chart.rows %}<tr><td>{{ r.label }}</td><td>{{ r.count }}</td><td>{{ r.active }}</td><td>{{ r.terminated }}</td><td>{{ "%.1f%%"|format(r.share*100) }}</td></tr>{% endfor %}</tbody></table></div>
+</details>
+{% endmacro %}
+
+{% macro diverging(rows) %}
+{% set top = (rows|map(attribute='value')|map('abs')|max) or 1 %}
+<ul class="bars diverging">
+{% for r in rows %}
+  <li tabindex="0" data-tip="{{ r.tip }}">
+    <span class="label">{{ r.label }}</span>
+    <span class="track"><span class="bar {{ 'neg' if r.value < 0 else 'pos' }}" style="width: {{ (r.value|abs / top * 50)|round(2) }}%"></span></span>
+    <span class="value">{{ "%+.4f"|format(r.value) }}</span>
+  </li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro error(result) %}<p class="error" role="alert"><strong>{{ result.error.code }}</strong> — {{ message(result.error) }}</p>{% endmacro %}

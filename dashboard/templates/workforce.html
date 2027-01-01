@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block title %}Workforce{% endblock %}
+{% block body %}
+<h1>Workforce analytics</h1>
+<form method="get" class="row card">
+  <label>Break down by<select name="dimension">{% for k, v in dimensions.items() %}<option value="{{ k }}" {% if k == dimension %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+  {% for column, values in choices.items() %}<label>{{ dimensions[column] }}<select name="{{ column }}"><option value="">All</option>{% for v in values %}<option {% if chosen[column] == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>{% endfor %}
+  <button>Apply</button><a href="{{ url_for('workforce') }}">Reset</a>
+</form>
+{{ m.kpis(totals) }}
+<div class="grid">
+  {% for p in pies %}{{ m.pie(p) }}{% endfor %}
+  {{ m.bars(chart, "share", "Terminated share by " ~ chart.title|lower) }}
+</div>
+{{ m.table(chart) }}
+<p class="sub">Groups with fewer than {{ min_group }} records are hidden{% if chart.hidden %} ({{ chart.hidden }} hidden here){% endif %}. Differences between groups are associations, not causes.</p>
+{% endblock %}

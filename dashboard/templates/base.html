@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · Attrition Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="brand">Employee Attrition Analysis</div>
+  <nav aria-label="Main">{% for key, label in pages %}<a href="{{ url_for(key) }}" {% if request.endpoint == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+</header>
+<main id="main">
+<p class="notice"><strong>Synthetic academic data.</strong> Model scores are retrospective, uncalibrated and modest in accuracy. They are not forecasts and must not be used alone for employment decisions.</p>
+{% block body %}{% endblock %}
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

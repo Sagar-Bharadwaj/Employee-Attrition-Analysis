@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block title %}What-if{% endblock %}
+{% block body %}
+<h1>What-if analysis</h1>
+<p class="warning">A hypothetical change in model inputs is not evidence that making that real-world change would cause attrition risk to decrease.</p>
+{% if not record %}<p class="card">First <a href="{{ url_for('assessment') }}">assess a record</a> to use as the baseline.</p>
+{% else %}
+<p>Baseline: {{ record.JobTitle }} (level {{ record.JobLevel }}), {{ record.LocationName }}, {{ record.RemoteStatus }}, FTE {{ record.FTE }}.</p>
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf }}"><h2>Compare scenarios</h2>
+  {% for n in [1, 2, 3] %}<fieldset class="row"><legend>Scenario {{ n }}</legend>{% for name, values in options.items() %}<label>{{ name }}<select name="s{{ n }}_{{ name }}"><option value="">Keep</option>{% for v in values %}<option>{{ v }}</option>{% endfor %}</select></label>{% endfor %}</fieldset>{% endfor %}
+  <button name="action" value="compare">Compare</button></form>
+<form method="post" class="card row"><input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Sensitivity of one feature<select name="feature">{% for f in features %}<option {% if f == feature %}selected{% endif %}>{{ f }}</option>{% endfor %}</select></label>
+  <button name="action" value="sensitivity">Analyze</button>
+  <span class="sub">Changing one linked field alone can create a combination that never occurs in the data.</span></form>
+{% endif %}
+{% if comparison %}{% if not comparison.success %}{{ m.error(comparison) }}{% else %}
+<section class="card"><h2>Scenario results</h2><div class="scroll"><table><thead><tr><th>Scenario</th><th>Changed inputs</th><th>Baseline</th><th>Scenario</th><th>Difference</th><th>Class changed</th></tr></thead><tbody>
+{% for s in comparison.data.scenarios %}<tr><td>{{ s.scenario_name }}</td>{% if s.success %}<td>{% for c in s.data.changed_features %}{{ c.feature }}: {{ c.original_value }} → {{ c.scenario_value }}<br>{% else %}none{% endfor %}</td><td>{{ "%.4f"|format(s.data.baseline_assessment.attrition_score) }}</td><td>{{ "%.4f"|format(s.data.scenario_assessment.attrition_score) }}</td><td>{{ "%+.4f"|format(s.data.score_difference) }}</td><td>{{ "Yes" if s.data.classification_changed else "No" }}</td>{% else %}<td colspan="5">{{ message(s.error) }}</td>{% endif %}</tr>{% endfor %}
+</tbody></table></div><p class="sub">The lowest score is not necessarily the best HR decision.</p></section>{% endif %}{% endif %}
+{% if sensitivity %}{% if not sensitivity.success %}{{ m.error(sensitivity) }}{% else %}
+<section class="card"><h2>Score change from baseline by {{ sensitivity.data.feature }}</h2>
+  <p class="legend"><span class="key pos"></span>higher score <span class="key neg"></span>lower score</p>
+  {% set rows = [] %}{% for r in sensitivity.data.candidate_results if r.valid %}{% set _ = rows.append({"label": r.candidate_value|string, "value": r.score_difference, "tip": r.candidate_value ~ ": score " ~ "%.4f"|format(r.scenario_score)}) %}{% endfor %}
+  {% if rows %}{{ m.diverging(rows) }}{% else %}<p>No valid values.</p>{% endif %}</section>{% endif %}{% endif %}
+{% endblock %}

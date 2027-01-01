@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}
+{% block title %}Overview{% endblock %}
+{% block body %}
+<h1>Overview</h1>
+<p>Descriptive patterns in a synthetic HR dataset, with a retrospective classification model.</p>
+{{ m.kpis(totals) }}
+<div class="grid">{% for p in pies %}{{ m.pie(p) }}{% endfor %}</div>
+<div class="grid">
+{% for chart in charts %}{{ m.bars(chart, "share", "Terminated share by " ~ chart.title|lower) }}{% endfor %}
+<section class="card">
+  <h2>Model scores, held-out test records</h2>
+  <p class="sub">{{ "{:,}".format(histogram.flagged) }} of {{ "{:,}".format(histogram.total) }} are at or above the {{ "%.2f"|format(histogram.threshold) }} threshold.</p>
+  <div class="hist" role="img" aria-label="Histogram of model scores with the classification threshold marked">
+    {% for r in histogram.rows %}<span class="col" tabindex="0" data-tip="Score {{ '%.3f'|format(r['from']) }}–{{ '%.3f'|format(r.to) }}: {{ r.count }} records"><span style="height: {{ (r.count / histogram.max * 100)|round(2) }}%"></span></span>{% endfor %}
+    <i class="threshold" style="left: {{ histogram.threshold_pct|round(2) }}%"><em>threshold</em></i>
+  </div>
+  <div class="axis"><span>{{ "%.2f"|format(histogram.low) }}</span><span>model score</span><span>{{ "%.2f"|format(histogram.high) }}</span></div>
+</section>
+</div>
+<p class="sub">Tenure ends at termination for people who left, so compare tenure groups with care. The terminated share is not an annual attrition rate.</p>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Retention plans{% endblock %}
+{% block body %}
+<h1>Retention plans</h1>
+<p class="notice">Demo storage only: plans live in the app's memory and are lost when it restarts.</p>
+{% if notice %}<p class="card" role="status">{{ notice }}</p>{% endif %}
+{% if lost %}<p class="error">{{ lost }} plan(s) are no longer available.</p>{% endif %}
+{% if not items %}<p class="card">No plans yet. Plans are created from a successful recommendation on the <a href="{{ url_for('recommendations') }}">AI recommendations</a> page, which needs Gemini configured.</p>{% endif %}
+{% for x in items %}
+<section class="card"><h2>{{ x.plan.plan_id }}</h2>
+<p class="sub">{{ x.summary.intervention_count }} interventions · {{ x.summary.outcome_records }} observations recorded{% if x.summary.completion_rate is not none %} · completion {{ "%.0f%%"|format(x.summary.completion_rate*100) }} of approved{% endif %}</p>
+{% for i in x.plan.proposed_interventions %}
+  <h3>{{ i.intervention_name }} <span class="badge">{{ i.status }}</span></h3><p>{{ i.description }}</p>
+  {% if transitions[i.status] %}<form method="post" class="row" data-status-form action="{{ url_for('plan_status', plan_id=x.plan.plan_id, intervention_id=i.intervention_id) }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>New status<select name="status">{% for s in transitions[i.status]|sort %}<option>{{ s }}</option>{% endfor %}</select></label>
+    {% if "Approved" in transitions[i.status] %}<label data-approval-field>Approved by<input name="approved_by" maxlength="80"></label>{% endif %}<button>Update</button></form>{% endif %}
+  {% if i.status in ["In Progress", "Completed"] %}<form method="post" class="row" action="{{ url_for('plan_outcome', plan_id=x.plan.plan_id, intervention_id=i.intervention_id) }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <label>Participation<select name="employee_participation"><option>Not recorded</option><option>Participated</option><option>Declined</option></select></label>
+    <label>HR observation (only what was observed)<input name="hr_observations" maxlength="500"></label><button>Record</button></form>{% endif %}
+{% endfor %}
+<p class="sub">Observations are descriptive. They do not show that an intervention caused anyone to stay or leave.</p></section>
+{% endfor %}
+{% endblock %}
