@@ -1,34 +1,39 @@
 {% macro kpis(t) %}
 <div class="kpis">
-  <div class="kpi"><span>Records</span><b>{{ "{:,}".format(t.total) }}</b></div>
-  <div class="kpi"><span>Active</span><b>{{ "{:,}".format(t.active) }}</b></div>
-  <div class="kpi"><span>Terminated</span><b>{{ "{:,}".format(t.terminated) }}</b></div>
-  <div class="kpi"><span>Terminated share</span><b>{{ "%.2f%%"|format(t.share*100) if t.share is not none else "–" }}</b></div>
+  <div class="kpi"><span>Records</span><b>{{ "{:,}".format(t.total) if t.total is not none else "Suppressed" }}</b></div>
+  <div class="kpi"><span>Active</span><b>{{ "{:,}".format(t.active) if t.active is not none else "Suppressed" }}</b></div>
+  <div class="kpi"><span>Terminated</span><b>{{ "{:,}".format(t.terminated) if t.terminated is not none else "Suppressed" }}</b></div>
+  <div class="kpi"><span>Terminated share</span><b>{{ "%.2f%%"|format(t.share*100) if t.share is not none else "Suppressed" }}</b></div>
 </div>
+{% if t.suppressed %}<p class="sub">Totals are suppressed because fewer than 10 records match the current filters.</p>
+{% elif t.outcome_suppressed %}<p class="sub">Active and terminated counts are suppressed because one or both subgroups have fewer than 10 records.</p>{% endif %}
 {% endmacro %}
 
 {% macro bars(chart, key, heading) %}
 <section class="card">
   <h2>{{ heading }}</h2>
   <ul class="bars">
-  {% for r in chart.rows %}
+  {% for r in chart.rows if key == "count" or r.share is not none %}
     {% set value = r[key] %}
     {% set text = "{:,}".format(r.count) if key == "count" else "%.1f%%"|format(r.share*100) %}
-    <li tabindex="0" data-tip="{{ r.label }}: {{ r.terminated }} terminated of {{ r.count }} records ({{ '%.1f'|format(r.share*100) }}%)">
+    {% set tip = (r.label ~ ": " ~ "{:,}".format(r.count) ~ " records") if (key == "count" and r.outcome_suppressed) else (r.label ~ ": " ~ r.terminated ~ " terminated of " ~ r.count ~ " records (" ~ '%.1f'|format(r.share*100) ~ "%)") %}
+    <li tabindex="0" data-tip="{{ tip }}">
       <span class="label">{{ r.label }}</span>
       <span class="track"><span class="bar" style="width: {{ (value / chart['max_' + key] * 100)|round(2) }}%"></span></span>
       <span class="value">{{ text }}</span>
     </li>
-  {% else %}<li class="empty">No group has enough records to show.</li>
+  {% else %}<li class="empty">No group meets the minimum count threshold (10).</li>
   {% endfor %}
   </ul>
+  {% if key == "share" and chart.outcome_hidden %}<p class="sub">{{ chart.outcome_hidden }} group(s) suppressed to protect small active/terminated counts (&lt;10).</p>{% endif %}
 </section>
 {% endmacro %}
 
 {% macro pie(chart) %}
 <section class="card">
   <h2>{{ chart.title }}</h2>
-  {% if chart.slices %}
+  {% if chart.suppressed %}<p class="sub">Suppressed to protect small groups (&lt;10 records).</p>
+  {% elif chart.slices %}
   <div class="pie">
     <svg viewBox="0 0 100 100" role="img" aria-label="Pie chart: {{ chart.title }}">
     {% for s in chart.slices %}{% set tip = s.label ~ ": " ~ "{:,}".format(s.count) ~ " (" ~ "%.1f"|format(s.share*100) ~ "%)" %}
@@ -37,14 +42,14 @@
     </svg>
     <ul>{% for s in chart.slices %}<li><span class="swatch s{{ s.slot }}"></span>{{ s.label }}<b>{{ "{:,}".format(s.count) }} · {{ "%.1f%%"|format(s.share*100) }}</b></li>{% endfor %}</ul>
   </div>
-  {% else %}<p>No records to show.</p>{% endif %}
+  {% else %}<p>No records meet the minimum count threshold (10).</p>{% endif %}
 </section>
 {% endmacro %}
 
 {% macro table(chart) %}
 <details><summary>Table view</summary>
 <div class="scroll"><table><thead><tr><th>{{ chart.title }}</th><th>Records</th><th>Active</th><th>Terminated</th><th>Share</th></tr></thead>
-<tbody>{% for r in chart.rows %}<tr><td>{{ r.label }}</td><td>{{ r.count }}</td><td>{{ r.active }}</td><td>{{ r.terminated }}</td><td>{{ "%.1f%%"|format(r.share*100) }}</td></tr>{% endfor %}</tbody></table></div>
+<tbody>{% for r in chart.rows %}<tr><td>{{ r.label }}</td><td>{{ r.count }}</td><td>{{ r.active if r.active is not none else "Suppressed" }}</td><td>{{ r.terminated if r.terminated is not none else "Suppressed" }}</td><td>{{ "%.1f%%"|format(r.share*100) if r.share is not none else "Suppressed" }}</td></tr>{% endfor %}</tbody></table></div>
 </details>
 {% endmacro %}
 

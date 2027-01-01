@@ -13,5 +13,5 @@
   {{ m.bars(chart, "share", "Terminated share by " ~ chart.title|lower) }}
 </div>
 {{ m.table(chart) }}
-<p class="sub">Groups with fewer than {{ min_group }} records are hidden{% if chart.hidden %} ({{ chart.hidden }} hidden here){% endif %}. Differences between groups are associations, not causes.</p>
+<p class="sub">Groups with fewer than {{ min_group }} total records are hidden{% if chart.hidden %} ({{ chart.hidden }} hidden here){% endif %}. Active and terminated counts below {{ min_group }} are suppressed{% if chart.outcome_hidden %} ({{ chart.outcome_hidden }} suppressed here){% endif %}, including secondary suppression where needed to prevent indirect disclosure. Differences between groups are associations, not causes.</p>
 {% endblock %}
