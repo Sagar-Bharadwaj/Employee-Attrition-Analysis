@@ -9,7 +9,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="brand">Employee Attrition Analysis</div>
-  <nav aria-label="Main">{% for key, label in pages %}<a href="{{ url_for(key) }}" {% if request.endpoint == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+  <nav aria-label="Main">{% for key, label in pages if key not in ("recommendations", "plans") %}<a href="{{ url_for(key) }}" {% if request.endpoint == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
 </header>
 <main id="main">
 <p class="notice"><strong>Synthetic academic data.</strong> Model scores are retrospective, uncalibrated and modest in accuracy. They are not forecasts and must not be used alone for employment decisions.</p>
